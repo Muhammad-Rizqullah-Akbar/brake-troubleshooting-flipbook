@@ -6,6 +6,9 @@ import { useBookLayout } from '../hooks/useViewportMode';
 import { Plate } from '../components/iso/react/draw';
 import { ImageZoomModal } from '../components/ZoomableImage';
 import {
+  CALIPER_TYPES,
+  DISC_ROTORS,
+  DRUM_TYPES,
   RIG_PARTS,
   type CaliperVariant,
   type DiscRotorVariant,
@@ -24,8 +27,11 @@ export interface MasterRigStageProps {
   pedalPercent: number;
   setPedalPercent: (v: number) => void;
   discVariant?: DiscRotorVariant;
+  onChangeDiscVariant?: (v: DiscRotorVariant) => void;
   caliperVariant?: CaliperVariant;
+  onChangeCaliperVariant?: (v: CaliperVariant) => void;
   drumVariant?: DrumTypeVariant;
+  onChangeDrumVariant?: (v: DrumTypeVariant) => void;
   dragFaultActive?: boolean;
   onToggleDragFault?: (val: boolean) => void;
   fadeTempC?: number;
@@ -53,8 +59,11 @@ export function MasterRigStage({
   pedalPercent,
   setPedalPercent,
   discVariant = 'ventilated',
+  onChangeDiscVariant,
   caliperVariant = 'floating',
+  onChangeCaliperVariant,
   drumVariant = 'simpleks',
+  onChangeDrumVariant,
   dragFaultActive = false,
   onToggleDragFault,
   fadeTempC = 55,
@@ -700,24 +709,114 @@ export function MasterRigStage({
             )}
           </div>
         )}
+
+        {/* Inline Variant Controls on Mobile Reader (Piringan/Kaliper/Tromol sync live with 3D model) */}
+        {isMobileReader && kind === 'disc' && (onChangeDiscVariant || onChangeCaliperVariant) && (
+          <div className="pt-1.5 mt-0.5 border-t border-emerald-200/75 space-y-1.5 text-[11px]">
+            {onChangeDiscVariant && (
+              <div>
+                <div className="font-heading font-bold text-emerald-950 mb-1">
+                  Jenis Piringan Cakram ({DISC_ROTORS[discVariant].label}):
+                </div>
+                <div className="grid grid-cols-4 gap-1">
+                  {(Object.keys(DISC_ROTORS) as DiscRotorVariant[]).map((rk) => (
+                    <button
+                      key={rk}
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onChangeDiscVariant(rk);
+                      }}
+                      className="font-heading py-1 px-1 rounded text-[11px] font-bold cursor-pointer"
+                      style={{
+                        background: discVariant === rk ? 'linear-gradient(135deg,#0d9488,#10b981)' : '#ffffff',
+                        color: discVariant === rk ? '#ffffff' : '#065f46',
+                        border: '1px solid rgba(16,185,129,0.32)',
+                      }}
+                    >
+                      {DISC_ROTORS[rk].label.split(' ')[0]}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+            {onChangeCaliperVariant && (
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-heading font-bold text-emerald-950 shrink-0">Tipe Kaliper:</span>
+                <div className="flex gap-1.5">
+                  {(['floating', 'fixed'] as CaliperVariant[]).map((cv) => (
+                    <button
+                      key={cv}
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onChangeCaliperVariant(cv);
+                      }}
+                      className="font-heading px-2.5 py-0.5 rounded text-[11px] font-bold cursor-pointer"
+                      style={{
+                        background: caliperVariant === cv ? '#059669' : '#ffffff',
+                        color: caliperVariant === cv ? '#ffffff' : '#065f46',
+                        border: '1px solid rgba(16,185,129,0.32)',
+                      }}
+                    >
+                      {CALIPER_TYPES[cv].label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+            <p className="text-[11px] text-emerald-900/80 leading-snug">
+              {DISC_ROTORS[discVariant].desc} · {CALIPER_TYPES[caliperVariant].desc}
+            </p>
+          </div>
+        )}
+
+        {isMobileReader && kind === 'drum' && onChangeDrumVariant && (
+          <div className="pt-1.5 mt-0.5 border-t border-emerald-200/75 space-y-1 text-[11px]">
+            <div className="font-heading font-bold text-emerald-950">
+              5 Tipe Konstruksi Tromol ({DRUM_TYPES[drumVariant].label}):
+            </div>
+            <div className="flex flex-wrap gap-1">
+              {(Object.keys(DRUM_TYPES) as DrumTypeVariant[]).map((dt) => (
+                <button
+                  key={dt}
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onChangeDrumVariant(dt);
+                  }}
+                  className="font-heading px-2 py-0.5 rounded text-[11px] font-bold cursor-pointer"
+                  style={{
+                    background: drumVariant === dt ? 'linear-gradient(135deg,#0d9488,#10b981)' : '#ffffff',
+                    color: drumVariant === dt ? '#ffffff' : '#065f46',
+                    border: '1px solid rgba(16,185,129,0.32)',
+                  }}
+                >
+                  {DRUM_TYPES[dt].short}
+                </button>
+              ))}
+            </div>
+            <p className="text-[11px] text-emerald-900/80 leading-snug">{DRUM_TYPES[drumVariant].desc}</p>
+          </div>
+        )}
       </div>
 
       {/* Sub-Part Focus Thumbnail Strip */}
       <div data-no-flip="true" onPointerDown={stopBubble} onMouseDown={stopBubble} onTouchStart={stopBubble}>
-        <div className="flex items-center justify-between text-[11px] font-heading font-bold uppercase tracking-wider text-emerald-900/75 mb-1">
+        <div className="flex flex-wrap items-center justify-between gap-1.5 text-[11px] font-heading font-bold uppercase tracking-wider text-emerald-900/75 mb-1">
           <span>Komponen Utama &amp; Spesifikasi</span>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 shrink-0">
             <button
               type="button"
               onClick={(e) => {
                 e.stopPropagation();
                 setPhotoModalOpen(true);
               }}
-              className="px-2.5 py-0.5 rounded-full text-[10.5px] font-bold bg-emerald-600 text-white hover:bg-emerald-700 cursor-pointer"
+              className="whitespace-nowrap px-2.5 py-0.5 rounded-full text-[10.5px] font-bold bg-emerald-600 text-white hover:bg-emerald-700 cursor-pointer"
             >
               Perbesar Foto ({activePart.code})
             </button>
-            <span className="font-mono-tech">{parts.length} Komponen</span>
+            <span className="font-mono-tech whitespace-nowrap">{parts.length} Komponen</span>
           </div>
         </div>
         <div className="rig-parts-grid grid grid-cols-2 sm:grid-cols-4 gap-1.5">

@@ -133,6 +133,7 @@ export function App() {
   const swipeRef = React.useRef<{ active: boolean; x: number; y: number } | null>(null);
 
   const [currentPage, setCurrentPage] = React.useState(0);
+  const [mobileFlip, setMobileFlip] = React.useState<{ dir: 'next' | 'prev'; tick: number } | null>(null);
   const [tocOpen, setTocOpen] = React.useState(false);
 
   // Shared state per Rig so Left explanation & Right 3D Rig stay 100% synced
@@ -167,7 +168,10 @@ export function App() {
   const jumpTo = (pageIndex: number) => {
     const target = clampPage(pageIndex);
     if (vp.isMobileReader) {
-      setCurrentPage(target);
+      if (target !== currentPage) {
+        setMobileFlip({ dir: target >= currentPage ? 'next' : 'prev', tick: Date.now() });
+        setCurrentPage(target);
+      }
     } else {
       bookRef.current?.flipTo(target);
     }
@@ -175,7 +179,11 @@ export function App() {
 
   const goPrev = () => {
     if (vp.isMobileReader) {
-      setCurrentPage((p) => clampPage(p - 1));
+      setCurrentPage((p) => {
+        const next = clampPage(p - 1);
+        if (next !== p) setMobileFlip({ dir: 'prev', tick: Date.now() });
+        return next;
+      });
     } else {
       bookRef.current?.flipPrev();
     }
@@ -183,7 +191,11 @@ export function App() {
 
   const goNext = () => {
     if (vp.isMobileReader) {
-      setCurrentPage((p) => clampPage(p + 1));
+      setCurrentPage((p) => {
+        const next = clampPage(p + 1);
+        if (next !== p) setMobileFlip({ dir: 'next', tick: Date.now() });
+        return next;
+      });
     } else {
       bookRef.current?.flipNext();
     }
@@ -208,10 +220,18 @@ export function App() {
       if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || tag === 'IFRAME') return;
       if (e.key === 'ArrowRight') {
         e.preventDefault();
-        setCurrentPage((p) => clampPage(p + 1));
+        setCurrentPage((p) => {
+          const next = clampPage(p + 1);
+          if (next !== p) setMobileFlip({ dir: 'next', tick: Date.now() });
+          return next;
+        });
       } else if (e.key === 'ArrowLeft') {
         e.preventDefault();
-        setCurrentPage((p) => clampPage(p - 1));
+        setCurrentPage((p) => {
+          const next = clampPage(p - 1);
+          if (next !== p) setMobileFlip({ dir: 'prev', tick: Date.now() });
+          return next;
+        });
       }
     };
     window.addEventListener('keydown', onKey);
@@ -308,7 +328,9 @@ export function App() {
         pedalPercent: discPedal,
         setPedalPercent: setDiscPedal,
         discVariant,
+        onChangeDiscVariant: setDiscVariant,
         caliperVariant,
+        onChangeCaliperVariant: setCaliperVariant,
       }}
     />,
     /* 15-16: Simulasi Konstruksi Rem Tromol */
@@ -332,6 +354,7 @@ export function App() {
         pedalPercent: drumPedal,
         setPedalPercent: setDrumPedal,
         drumVariant,
+        onChangeDrumVariant: setDrumVariant,
       }}
     />,
     /* 17-18: Pengantar BAB II Troubleshooting (2.1-2.2 & Peta 3 Kasus) */
@@ -563,9 +586,15 @@ export function App() {
               ref={mobileScrollRef}
               onTouchStart={onMobileTouchStart}
               onTouchEnd={onMobileTouchEnd}
-              className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-2.5 py-2.5"
+              className="mobile-book-stage flex-1 min-h-0 overflow-y-auto overscroll-contain px-2.5 pr-3.5 py-2.5"
             >
-              <div className="max-w-xl mx-auto min-h-full flex flex-col">
+              <div
+                key={`mob-${currentPage}-${mobileFlip?.tick ?? 0}`}
+                className={`relative max-w-xl mx-auto min-h-full flex flex-col ${
+                  mobileFlip ? (mobileFlip.dir === 'next' ? 'mobile-flip-next' : 'mobile-flip-prev') : ''
+                }`}
+              >
+                {mobileFlip && <div className="mobile-curl-overlay" aria-hidden="true" />}
                 {pages[currentPage]}
               </div>
             </div>
