@@ -324,11 +324,6 @@ export function App() {
   const [hydPedal, setHydPedal] = React.useState(65);
   const [hydVariant, setHydVariant] = React.useState<HydraulicFaultVariant>('air');
   const [airBubbles, setAirBubbles] = React.useState(3);
-  const [quizAnswers, setQuizAnswers] = React.useState<Record<string, number>>({});
-
-  const onSelectQuizAnswer = React.useCallback((questionId: string, optionIndex: number) => {
-    setQuizAnswers((prev) => ({ ...prev, [questionId]: optionIndex }));
-  }, []);
 
   const clampPage = (idx: number) => Math.max(0, Math.min(27, idx));
 
@@ -593,8 +588,6 @@ export function App() {
       videoUrl={CASE_CONTENT.drag.videoUrl}
       videoCheckpoints={CASE_CONTENT.drag.videoCheckpoints}
       stageProps={dragStageProps}
-      quizAnswers={quizAnswers}
-      onSelectQuizAnswer={onSelectQuizAnswer}
     />,
     /* 21-22: Kasus 2 — Brake Fade */
     <CaseLeftPage key="p21" folio="HAL. 21" {...CASE_CONTENT.fade} />,
@@ -607,8 +600,6 @@ export function App() {
       videoUrl={CASE_CONTENT.fade.videoUrl}
       videoCheckpoints={CASE_CONTENT.fade.videoCheckpoints}
       stageProps={fadeStageProps}
-      quizAnswers={quizAnswers}
-      onSelectQuizAnswer={onSelectQuizAnswer}
     />,
     /* 23-24: Kasus 3 — Gangguan Hidraulik */
     <CaseLeftPage key="p23" folio="HAL. 23" {...CASE_CONTENT.hydraulic} />,
@@ -621,8 +612,6 @@ export function App() {
       videoUrl={CASE_CONTENT.hydraulic.videoUrl}
       videoCheckpoints={CASE_CONTENT.hydraulic.videoCheckpoints}
       stageProps={hydStageProps}
-      quizAnswers={quizAnswers}
-      onSelectQuizAnswer={onSelectQuizAnswer}
     />,
     /* 25-26: Rangkuman & Slot Game | Daftar Pustaka */
     <SummaryGameLeftPage key="p25" />,
@@ -646,8 +635,6 @@ export function App() {
             caseKind="drag"
             data={CASE_CONTENT.drag}
             stageProps={dragStageProps}
-            quizAnswers={quizAnswers}
-            onSelectQuizAnswer={onSelectQuizAnswer}
           />
         );
       case 21:
@@ -657,8 +644,6 @@ export function App() {
             caseKind="fade"
             data={CASE_CONTENT.fade}
             stageProps={fadeStageProps}
-            quizAnswers={quizAnswers}
-            onSelectQuizAnswer={onSelectQuizAnswer}
           />
         );
       case 23:
@@ -668,8 +653,6 @@ export function App() {
             caseKind="hydraulic"
             data={CASE_CONTENT.hydraulic}
             stageProps={hydStageProps}
-            quizAnswers={quizAnswers}
-            onSelectQuizAnswer={onSelectQuizAnswer}
           />
         );
       default:

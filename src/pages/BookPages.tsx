@@ -1315,8 +1315,6 @@ export function CaseRightPage({
   videoUrl,
   videoCheckpoints,
   stageProps,
-  quizAnswers,
-  onSelectQuizAnswer,
 }: {
   folio: string;
   caseKind: 'drag' | 'fade' | 'hydraulic';
@@ -1325,8 +1323,6 @@ export function CaseRightPage({
   videoUrl?: string;
   videoCheckpoints: string[];
   stageProps: React.ComponentProps<typeof MasterRigStage>;
-  quizAnswers: Record<string, number>;
-  onSelectQuizAnswer: (questionId: string, optionIndex: number) => void;
 }) {
   return (
     <PageShell side="right" backdrop="troubleshoot-right" chapter="SIMULASI, VIDEO & SOAL KASUS" folio={folio} footerLeft="VIDEO · SIMULASI 3D · BACA & ANALISIS">
@@ -1339,7 +1335,7 @@ export function CaseRightPage({
           checkpoints={videoCheckpoints}
         />
         <MasterRigStage {...stageProps} compact />
-        <CaseAnalysisQuiz caseKind={caseKind} answers={quizAnswers} onSelectAnswer={onSelectQuizAnswer} />
+        <CaseAnalysisQuiz caseKind={caseKind} />
       </div>
     </PageShell>
   );

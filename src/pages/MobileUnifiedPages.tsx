@@ -159,15 +159,11 @@ export function MobileUnifiedCasePage({
   caseKind,
   data,
   stageProps,
-  quizAnswers,
-  onSelectQuizAnswer,
 }: {
   folio: string;
   caseKind: 'drag' | 'fade' | 'hydraulic';
   data: CaseContentData;
   stageProps: React.ComponentProps<typeof MasterRigStage>;
-  quizAnswers: Record<string, number>;
-  onSelectQuizAnswer: (questionId: string, optionIndex: number) => void;
 }) {
   return (
     <PageShell
@@ -257,7 +253,7 @@ export function MobileUnifiedCasePage({
 
         <MasterRigStage {...stageProps} compact />
 
-        <CaseAnalysisQuiz caseKind={caseKind} answers={quizAnswers} onSelectAnswer={onSelectQuizAnswer} />
+        <CaseAnalysisQuiz caseKind={caseKind} />
       </div>
     </PageShell>
   );
