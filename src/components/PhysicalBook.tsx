@@ -38,7 +38,6 @@ export const PhysicalBook = React.forwardRef<PhysicalBookHandle, PhysicalBookPro
     // is 100% exact across both 2-page spread AND 1-page portrait orientations.
     const syncActualSlotScale = React.useCallback(() => {
       const outer = outerRef.current;
-      const stash = pagesRef.current;
       if (!outer) return;
       const samplePage =
         (Array.from(outer.querySelectorAll('.stf__item')).find(
