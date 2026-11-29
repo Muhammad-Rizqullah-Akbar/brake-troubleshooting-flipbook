@@ -324,6 +324,11 @@ export function App() {
   const [hydPedal, setHydPedal] = React.useState(65);
   const [hydVariant, setHydVariant] = React.useState<HydraulicFaultVariant>('air');
   const [airBubbles, setAirBubbles] = React.useState(3);
+  const [quizAnswers, setQuizAnswers] = React.useState<Record<string, number>>({});
+
+  const onSelectQuizAnswer = React.useCallback((questionId: string, optionIndex: number) => {
+    setQuizAnswers((prev) => ({ ...prev, [questionId]: optionIndex }));
+  }, []);
 
   const clampPage = (idx: number) => Math.max(0, Math.min(27, idx));
 
@@ -582,33 +587,42 @@ export function App() {
     <CaseRightPage
       key="p20"
       folio="HAL. 20"
+      caseKind="drag"
       videoCode={CASE_CONTENT.drag.videoCode}
       videoTitle={CASE_CONTENT.drag.videoTitle}
       videoUrl={CASE_CONTENT.drag.videoUrl}
       videoCheckpoints={CASE_CONTENT.drag.videoCheckpoints}
       stageProps={dragStageProps}
+      quizAnswers={quizAnswers}
+      onSelectQuizAnswer={onSelectQuizAnswer}
     />,
     /* 21-22: Kasus 2 — Brake Fade */
     <CaseLeftPage key="p21" folio="HAL. 21" {...CASE_CONTENT.fade} />,
     <CaseRightPage
       key="p22"
       folio="HAL. 22"
+      caseKind="fade"
       videoCode={CASE_CONTENT.fade.videoCode}
       videoTitle={CASE_CONTENT.fade.videoTitle}
       videoUrl={CASE_CONTENT.fade.videoUrl}
       videoCheckpoints={CASE_CONTENT.fade.videoCheckpoints}
       stageProps={fadeStageProps}
+      quizAnswers={quizAnswers}
+      onSelectQuizAnswer={onSelectQuizAnswer}
     />,
     /* 23-24: Kasus 3 — Gangguan Hidraulik */
     <CaseLeftPage key="p23" folio="HAL. 23" {...CASE_CONTENT.hydraulic} />,
     <CaseRightPage
       key="p24"
       folio="HAL. 24"
+      caseKind="hydraulic"
       videoCode={CASE_CONTENT.hydraulic.videoCode}
       videoTitle={CASE_CONTENT.hydraulic.videoTitle}
       videoUrl={CASE_CONTENT.hydraulic.videoUrl}
       videoCheckpoints={CASE_CONTENT.hydraulic.videoCheckpoints}
       stageProps={hydStageProps}
+      quizAnswers={quizAnswers}
+      onSelectQuizAnswer={onSelectQuizAnswer}
     />,
     /* 25-26: Rangkuman & Slot Game | Daftar Pustaka */
     <SummaryGameLeftPage key="p25" />,
@@ -626,11 +640,38 @@ export function App() {
       case 15:
         return <MobileUnifiedDrumPage stageProps={drumStageProps} />;
       case 19:
-        return <MobileUnifiedCasePage folio="HAL. 19–20" data={CASE_CONTENT.drag} stageProps={dragStageProps} />;
+        return (
+          <MobileUnifiedCasePage
+            folio="HAL. 19–20"
+            caseKind="drag"
+            data={CASE_CONTENT.drag}
+            stageProps={dragStageProps}
+            quizAnswers={quizAnswers}
+            onSelectQuizAnswer={onSelectQuizAnswer}
+          />
+        );
       case 21:
-        return <MobileUnifiedCasePage folio="HAL. 21–22" data={CASE_CONTENT.fade} stageProps={fadeStageProps} />;
+        return (
+          <MobileUnifiedCasePage
+            folio="HAL. 21–22"
+            caseKind="fade"
+            data={CASE_CONTENT.fade}
+            stageProps={fadeStageProps}
+            quizAnswers={quizAnswers}
+            onSelectQuizAnswer={onSelectQuizAnswer}
+          />
+        );
       case 23:
-        return <MobileUnifiedCasePage folio="HAL. 23–24" data={CASE_CONTENT.hydraulic} stageProps={hydStageProps} />;
+        return (
+          <MobileUnifiedCasePage
+            folio="HAL. 23–24"
+            caseKind="hydraulic"
+            data={CASE_CONTENT.hydraulic}
+            stageProps={hydStageProps}
+            quizAnswers={quizAnswers}
+            onSelectQuizAnswer={onSelectQuizAnswer}
+          />
+        );
       default:
         return pages[pageIdx];
     }

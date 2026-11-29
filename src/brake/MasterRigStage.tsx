@@ -236,8 +236,8 @@ export function MasterRigStage({
     scene.add(rimLight);
 
     const rect = host.getBoundingClientRect();
-    const w = Math.max(240, rect.width || 480);
-    const h = Math.max(160, rect.height || (compact ? 200 : 280));
+    const w = Math.max(240, host.clientWidth || rect.width || 480);
+    const h = Math.max(160, host.clientHeight || rect.height || (compact ? 200 : 280));
     renderer.setSize(w, h, false);
 
     const camera = new THREE.PerspectiveCamera(38, w / h, 0.1, 100);

@@ -1,6 +1,7 @@
 import * as React from 'react';
 import { MasterRigStage } from '../brake/MasterRigStage';
 import { AudioPill } from '../components/AudioPill';
+import { CaseAnalysisQuiz } from '../components/CaseAnalysisQuiz';
 import { VideoSlotCard } from '../components/VideoSlotCard';
 import { PageShell, noFlip } from './BookPages';
 
@@ -155,12 +156,18 @@ export function MobileUnifiedDrumPage({
 
 export function MobileUnifiedCasePage({
   folio,
+  caseKind,
   data,
   stageProps,
+  quizAnswers,
+  onSelectQuizAnswer,
 }: {
   folio: string;
+  caseKind: 'drag' | 'fade' | 'hydraulic';
   data: CaseContentData;
   stageProps: React.ComponentProps<typeof MasterRigStage>;
+  quizAnswers: Record<string, number>;
+  onSelectQuizAnswer: (questionId: string, optionIndex: number) => void;
 }) {
   return (
     <PageShell
@@ -168,7 +175,7 @@ export function MobileUnifiedCasePage({
       backdrop="troubleshoot-left"
       chapter="BAB II · STUDI KASUS"
       folio={folio}
-      footerLeft="ANALISIS · VIDEO · SIMULASI 3D"
+      footerLeft="VIDEO · SIMULASI · SOAL"
     >
       <div className="space-y-2.5">
         <div>
@@ -249,6 +256,8 @@ export function MobileUnifiedCasePage({
         />
 
         <MasterRigStage {...stageProps} compact />
+
+        <CaseAnalysisQuiz caseKind={caseKind} answers={quizAnswers} onSelectAnswer={onSelectQuizAnswer} />
       </div>
     </PageShell>
   );

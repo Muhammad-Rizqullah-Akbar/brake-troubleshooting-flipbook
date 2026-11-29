@@ -1,5 +1,6 @@
 import * as React from 'react';
 import { AudioPill } from '../components/AudioPill';
+import { CaseAnalysisQuiz } from '../components/CaseAnalysisQuiz';
 import { PageBackdrop, type BackdropVariant } from '../components/PageBackdrop';
 import { VideoSlotCard } from '../components/VideoSlotCard';
 import { ImageZoomModal, ZoomableImage } from '../components/ZoomableImage';
@@ -1308,21 +1309,27 @@ export function CaseLeftPage({
 
 export function CaseRightPage({
   folio,
+  caseKind,
   videoCode,
   videoTitle,
   videoUrl,
   videoCheckpoints,
   stageProps,
+  quizAnswers,
+  onSelectQuizAnswer,
 }: {
   folio: string;
+  caseKind: 'drag' | 'fade' | 'hydraulic';
   videoCode: string;
   videoTitle: string;
   videoUrl?: string;
   videoCheckpoints: string[];
   stageProps: React.ComponentProps<typeof MasterRigStage>;
+  quizAnswers: Record<string, number>;
+  onSelectQuizAnswer: (questionId: string, optionIndex: number) => void;
 }) {
   return (
-    <PageShell side="right" backdrop="troubleshoot-right" chapter="SIMULASI & VIDEO KASUS" folio={folio} footerLeft="OBSERVASI KASUS & ANALISIS SISTEM">
+    <PageShell side="right" backdrop="troubleshoot-right" chapter="SIMULASI, VIDEO & SOAL KASUS" folio={folio} footerLeft="VIDEO · SIMULASI 3D · BACA & ANALISIS">
       <div className="space-y-2">
         <VideoSlotCard
           code={videoCode}
@@ -1332,6 +1339,7 @@ export function CaseRightPage({
           checkpoints={videoCheckpoints}
         />
         <MasterRigStage {...stageProps} compact />
+        <CaseAnalysisQuiz caseKind={caseKind} answers={quizAnswers} onSelectAnswer={onSelectQuizAnswer} />
       </div>
     </PageShell>
   );
