@@ -18,7 +18,7 @@ import {
 } from '../brake/rigsData';
 
 const stopFlip = (e: React.SyntheticEvent) => e.stopPropagation();
-const noFlip = {
+export const noFlip = {
   'data-no-flip': 'true',
   onPointerDown: stopFlip,
   onMouseDown: stopFlip,
@@ -31,7 +31,7 @@ function BookPlane({ children }: { children: React.ReactNode }) {
   return <div className="book-virtual-page">{children}</div>;
 }
 
-function PageShell({
+export function PageShell({
   side,
   backdrop,
   chapter,

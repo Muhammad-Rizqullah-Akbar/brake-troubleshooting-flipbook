@@ -33,6 +33,168 @@ import {
   TroubleshootingIntroLeftPage,
   TroubleshootingMapRightPage,
 } from './pages/BookPages';
+import {
+  MobileUnifiedCasePage,
+  MobileUnifiedDiscPage,
+  MobileUnifiedDrumPage,
+  MobileUnifiedGeneralPage,
+  type CaseContentData,
+} from './pages/MobileUnifiedPages';
+
+const MOBILE_STEPS = [
+  0, 1, 2, 3, 4, 5, 6, 7, 8,
+  9,
+  11, 12,
+  13,
+  15,
+  17, 18,
+  19,
+  21,
+  23,
+  25, 26, 27,
+] as const;
+
+const MERGED_PAIR_RIGHT_TO_LEFT: Record<number, number> = {
+  10: 9,
+  14: 13,
+  16: 15,
+  20: 19,
+  22: 21,
+  24: 23,
+};
+
+const MERGED_FOLIO_LABELS: Record<number, string> = {
+  9: 'HAL. 09–10',
+  13: 'HAL. 13–14',
+  15: 'HAL. 15–16',
+  19: 'HAL. 19–20',
+  21: 'HAL. 21–22',
+  23: 'HAL. 23–24',
+};
+
+function normalizeMobilePage(idx: number): number {
+  const clamped = Math.max(0, Math.min(27, idx));
+  return MERGED_PAIR_RIGHT_TO_LEFT[clamped] ?? clamped;
+}
+
+function stepMobilePage(idx: number, delta: -1 | 1): number {
+  const norm = normalizeMobilePage(idx);
+  const pos = MOBILE_STEPS.indexOf(norm as (typeof MOBILE_STEPS)[number]);
+  const safePos = pos >= 0 ? pos : 0;
+  const nextPos = Math.max(0, Math.min(MOBILE_STEPS.length - 1, safePos + delta));
+  return MOBILE_STEPS[nextPos]!;
+}
+
+const CASE_CONTENT: Record<'drag' | 'fade' | 'hydraulic', CaseContentData> = {
+  drag: {
+    caseBadge: 'KASUS 01 · REM SERET',
+    title: 'Rem Seret (Brake Drag)',
+    audioTitle: 'Audio Kasus 1: Analisis Rem Seret (Brake Drag)',
+    audioScript:
+      'Brake drag terjadi ketika kampas rem tetap menempel cakram setelah pedal dilepas akibat piston kaliper gagal retract, seal mengeras, atau guide pin kering.',
+    symptoms: [
+      'Roda terasa berat ketika diputar',
+      'Kendaraan terasa tertahan saat berjalan',
+      'Adanya gesekan sisa antara kampas dan cakram',
+    ],
+    causes: [
+      'Piston kaliper tidak dapat kembali (retract) optimal',
+      'Gangguan atau pengerasan pada seal piston',
+      'Guide pin kering menghambat kaliper bergeser bebas',
+    ],
+    checks: [
+      'Putar roda bebas setelah pedal dilepas',
+      'Amati retraksi piston kaliper',
+      'Cek kondisi & kelenturan seal piston',
+      'Periksa kebebasan gerak guide pin',
+      'Periksa keausan & sisa gesekan kampas',
+    ],
+    analysisRows: [
+      ['Roda terasa berat ketika diputar.', 'Terdapat hambatan pengereman meski pedal tidak ditekan.'],
+      ['Kampas rem masih menempel cakram.', 'Kampas tidak kembali ke posisi bebas seperti kondisi normal.'],
+      ['Piston kaliper tidak kembali optimal.', 'Menahan tekanan pada kampas; cek kondisi seal piston.'],
+      ['Guide pin macet atau kurang pelumas.', 'Menghambat gerak geser kaliper sehingga kampas terus bergesekan.'],
+    ],
+    diagnosis: 'Rem seret (brake drag) akibat piston kaliper macet atau guide pin kurang pelumas.',
+    fix: 'Bersihkan piston & ganti seal aus, lumasi guide pin, lalu uji putar bebas roda.',
+    videoCode: 'VIDEO 01',
+    videoTitle: 'Brake Drag (Rem Seret)',
+    videoUrl: '/assets/video/brake-drag.mp4',
+    videoCheckpoints: ['Uji putar bebas roda', 'Cek seal & piston', 'Lumasi guide pin'],
+  },
+  fade: {
+    caseBadge: 'KASUS 02 · BRAKE FADE',
+    title: 'Penurunan Daya Rem (Brake Fade)',
+    audioTitle: 'Audio Kasus 2: Analisis Brake Fade & Suhu Rem',
+    audioScript:
+      'Brake fade terjadi akibat pengereman berulang hingga suhu cakram melonjak ekstrem. Koefisien gesek kampas turun sementara dan pulih kembali setelah rem mendingin.',
+    symptoms: [
+      'Daya pengereman menurun setelah rem berulang',
+      'Pedal diinjak penuh tanpa perlambatan optimal',
+      'Kemampuan rem pulih kembali saat dingin',
+    ],
+    causes: [
+      'Akumulasi panas berlebih akibat rem berulang',
+      'Penurunan koefisien gesek kampas karena suhu tinggi',
+      'Material gesek atau cakram sudah tidak layak',
+    ],
+    checks: [
+      'Periksa riwayat pemakaian rem berulang di turunan',
+      'Periksa ketebalan & permukaan kampas rem',
+      'Amati tanda panas berlebih pada permukaan cakram',
+      'Ukur suhu rem pakai infrared thermometer',
+      'Uji daya pengereman ulang setelah suhu turun',
+    ],
+    analysisRows: [
+      ['Temperatur komponen meningkat pasca rem berulang.', 'Pengereman berulang menumpuk panas berlebih di komponen.'],
+      ['Daya pengereman menurun saat temperatur naik.', 'Panas tinggi menurunkan koefisien gesek material kampas.'],
+      ['Kampas tidak aus berlebih tapi daya rem turun.', 'Berkaitan dengan efek temperatur, bukan keausan fisik kampas.'],
+      ['Kemampuan pengereman membaik setelah dingin.', 'Mengonfirmasi terjadinya thermal brake fade pada sistem.'],
+    ],
+    diagnosis: 'Penurunan daya pengereman (brake fade) akibat peningkatan temperatur berlebih.',
+    fix: 'Hentikan pengereman berulang hingga dingin, periksa kelayakan kampas & cakram lalu uji ulang.',
+    videoCode: 'VIDEO 02',
+    videoTitle: 'Brake Fade (Penurunan Daya Rem)',
+    videoUrl: '/assets/video/brake-fade.mp4',
+    videoCheckpoints: ['Cek suhu infrared', 'Amati efek panas', 'Uji setelah dingin'],
+  },
+  hydraulic: {
+    caseBadge: 'KASUS 03 · GANGGUAN HIDRAULIK',
+    title: 'Gangguan Hidraulik / Rem Kurang Pakem',
+    audioTitle: 'Audio Kasus 3: Gangguan Hidraulik & Prosedur Bleeding',
+    audioScript:
+      'Pedal rem terasa lunak atau terlalu dalam menandakan adanya udara di saluran hidraulik atau kebocoran minyak rem. Lakukan perbaikan titik bocor, ganti kampas aus, lalu bleeding hingga pedal kembali kokoh.',
+    symptoms: [
+      'Jarak pengereman lebih panjang dari normal',
+      'Pedal terasa lunak (spongy) atau terlalu dalam',
+      'Bunyi grinding/squeaking atau menarik satu sisi',
+    ],
+    causes: [
+      'Udara terperangkap di dalam saluran minyak rem',
+      'Kebocoran pada reservoir, pipa, selang, atau seal',
+      'Kampas aus atau permukaan terkontaminasi oli rem',
+    ],
+    checks: [
+      'Periksa tinggi & kondisi minyak di reservoir',
+      'Inspeksi kebocoran selang, pipa & sambungan',
+      'Rasakan tinggi & kekerasan injakan pedal rem',
+      'Periksa gelembung udara & ketebalan kampas rem',
+    ],
+    analysisRows: [
+      ['Pedal rem terasa lunak atau terlalu dalam.', 'Menunjukkan sistem hidraulik belum bekerja optimal.'],
+      ['Ditemukan udara dalam saluran hidraulik.', 'Udara mudah dimampatkan sehingga pedal empuk → perlu bleeding.'],
+      ['Minyak rem pada reservoir terus berkurang.', 'Adanya kehilangan volume fluida yang perlu ditelusuri lebih lanjut.'],
+      ['Kebocoran pada selang, pipa, atau sambungan.', 'Menurunkan tekanan kerja sirkuit sehingga pengereman melemah.'],
+      ['Kampas rem atau sepatu rem mengalami keausan.', 'Kemampuan komponen gesek menahan laju kendaraan menurun.'],
+    ],
+    diagnosis: 'Rem kurang pakem akibat udara di saluran, kebocoran hidraulik, atau keausan komponen gesek.',
+    fix: 'Perbaiki titik bocor, ganti kampas aus/terkontaminasi, lalu lakukan bleeding & uji jalan.',
+    videoCode: 'VIDEO 03',
+    videoTitle: 'Gangguan Sistem Hidraulik',
+    videoUrl: '/assets/video/gangguan-hidraulik.mp4',
+    videoCheckpoints: ['Cek level reservoir', 'Inspeksi kebocoran', 'Prosedur bleeding'],
+  },
+};
 
 function TocDrawerModal({
   open,
@@ -165,11 +327,17 @@ export function App() {
 
   const clampPage = (idx: number) => Math.max(0, Math.min(27, idx));
 
+  const activeMobPage = vp.isMobileReader ? normalizeMobilePage(currentPage) : currentPage;
+  const mobStepIndex = Math.max(
+    0,
+    MOBILE_STEPS.indexOf(activeMobPage as (typeof MOBILE_STEPS)[number]),
+  );
+
   const jumpTo = (pageIndex: number) => {
-    const target = clampPage(pageIndex);
+    const target = vp.isMobileReader ? normalizeMobilePage(clampPage(pageIndex)) : clampPage(pageIndex);
     if (vp.isMobileReader) {
-      if (target !== currentPage) {
-        setMobileFlip({ dir: target >= currentPage ? 'next' : 'prev', tick: Date.now() });
+      if (target !== activeMobPage) {
+        setMobileFlip({ dir: target >= activeMobPage ? 'next' : 'prev', tick: Date.now() });
         setCurrentPage(target);
       }
     } else {
@@ -180,8 +348,9 @@ export function App() {
   const goPrev = () => {
     if (vp.isMobileReader) {
       setCurrentPage((p) => {
-        const next = clampPage(p - 1);
-        if (next !== p) setMobileFlip({ dir: 'prev', tick: Date.now() });
+        const cur = normalizeMobilePage(p);
+        const next = stepMobilePage(cur, -1);
+        if (next !== cur) setMobileFlip({ dir: 'prev', tick: Date.now() });
         return next;
       });
     } else {
@@ -192,8 +361,9 @@ export function App() {
   const goNext = () => {
     if (vp.isMobileReader) {
       setCurrentPage((p) => {
-        const next = clampPage(p + 1);
-        if (next !== p) setMobileFlip({ dir: 'next', tick: Date.now() });
+        const cur = normalizeMobilePage(p);
+        const next = stepMobilePage(cur, 1);
+        if (next !== cur) setMobileFlip({ dir: 'next', tick: Date.now() });
         return next;
       });
     } else {
@@ -221,15 +391,17 @@ export function App() {
       if (e.key === 'ArrowRight') {
         e.preventDefault();
         setCurrentPage((p) => {
-          const next = clampPage(p + 1);
-          if (next !== p) setMobileFlip({ dir: 'next', tick: Date.now() });
+          const cur = normalizeMobilePage(p);
+          const next = stepMobilePage(cur, 1);
+          if (next !== cur) setMobileFlip({ dir: 'next', tick: Date.now() });
           return next;
         });
       } else if (e.key === 'ArrowLeft') {
         e.preventDefault();
         setCurrentPage((p) => {
-          const next = clampPage(p - 1);
-          if (next !== p) setMobileFlip({ dir: 'prev', tick: Date.now() });
+          const cur = normalizeMobilePage(p);
+          const next = stepMobilePage(cur, -1);
+          if (next !== cur) setMobileFlip({ dir: 'prev', tick: Date.now() });
           return next;
         });
       }
@@ -240,7 +412,7 @@ export function App() {
 
   const isSpreadVisible = (leftPage: number, rightPage = leftPage + 1) => {
     if (vp.isMobileReader) {
-      return currentPage === rightPage || currentPage === leftPage;
+      return activeMobPage === rightPage || activeMobPage === leftPage;
     }
     return Math.abs(currentPage - leftPage) <= 2 || Math.abs(currentPage - rightPage) <= 2;
   };
@@ -270,6 +442,78 @@ export function App() {
     }
   };
 
+  const genStageProps = {
+    kind: 'general' as const,
+    isActivePage: isSpreadVisible(9, 10),
+    selectedPart: genPart,
+    onSelectPart: setGenPart,
+    pedalPercent: genPedal,
+    setPedalPercent: setGenPedal,
+  };
+
+  const discStageProps = {
+    kind: 'disc' as const,
+    isActivePage: isSpreadVisible(13, 14),
+    selectedPart: discPart,
+    onSelectPart: setDiscPart,
+    pedalPercent: discPedal,
+    setPedalPercent: setDiscPedal,
+    discVariant,
+    onChangeDiscVariant: setDiscVariant,
+    caliperVariant,
+    onChangeCaliperVariant: setCaliperVariant,
+  };
+
+  const drumStageProps = {
+    kind: 'drum' as const,
+    isActivePage: isSpreadVisible(15, 16),
+    selectedPart: drumPart,
+    onSelectPart: setDrumPart,
+    pedalPercent: drumPedal,
+    setPedalPercent: setDrumPedal,
+    drumVariant,
+    onChangeDrumVariant: setDrumVariant,
+  };
+
+  const dragStageProps = {
+    kind: 'drag' as const,
+    isActivePage: isSpreadVisible(19, 20),
+    selectedPart: dragPart,
+    onSelectPart: setDragPart,
+    pedalPercent: dragPedal,
+    setPedalPercent: setDragPedal,
+    dragFaultActive,
+    onToggleDragFault: setDragFaultActive,
+  };
+
+  const fadeStageProps = {
+    kind: 'fade' as const,
+    isActivePage: isSpreadVisible(21, 22),
+    selectedPart: fadePart,
+    onSelectPart: setFadePart,
+    pedalPercent: fadePedal,
+    setPedalPercent: setFadePedal,
+    fadeTempC,
+    onPumpFade: () => setFadeTempC((t) => Math.min(310, t + 45)),
+    onCoolFade: () => setFadeTempC(55),
+  };
+
+  const hydStageProps = {
+    kind: 'hydraulic' as const,
+    isActivePage: isSpreadVisible(23, 24),
+    selectedPart: hydPart,
+    onSelectPart: setHydPart,
+    pedalPercent: hydPedal,
+    setPedalPercent: setHydPedal,
+    hydraulicVariant: hydVariant,
+    onChangeHydraulicVariant: (v: HydraulicFaultVariant) => {
+      setHydVariant(v);
+      if (v === 'air') setAirBubbles(3);
+    },
+    airBubbles,
+    onBleedStep: () => setAirBubbles((b) => Math.max(0, b - 1)),
+  };
+
   const pages: React.ReactNode[] = [
     /* 00: Sampul Depan */
     <CoverFrontPage key="p00" onOpenBook={openBook} />,
@@ -293,14 +537,7 @@ export function App() {
       chapter="BAB I · SISTEM UMUM PENGEREMAN"
       title="Pedal, Brake Booster & Master Cylinder"
       footerLeft="HUKUM PASCAL & PENGUATAN GAYA"
-      stageProps={{
-        kind: 'general',
-        isActivePage: isSpreadVisible(9, 10),
-        selectedPart: genPart,
-        onSelectPart: setGenPart,
-        pedalPercent: genPedal,
-        setPedalPercent: setGenPedal,
-      }}
+      stageProps={genStageProps}
     />,
     /* 11-12: Anatomi Lengkap Berlabel Rem Cakram & Rem Tromol */
     <DiscAnatomyLeftPage key="p11" />,
@@ -320,18 +557,7 @@ export function App() {
       chapter="BAB I · KONSTRUKSI REM CAKRAM"
       title="Mekanisme Kaliper & 4 Varian Piringan"
       footerLeft="GESEKAN AKSI JEPIT KAMPAS & ROTOR"
-      stageProps={{
-        kind: 'disc',
-        isActivePage: isSpreadVisible(13, 14),
-        selectedPart: discPart,
-        onSelectPart: setDiscPart,
-        pedalPercent: discPedal,
-        setPedalPercent: setDiscPedal,
-        discVariant,
-        onChangeDiscVariant: setDiscVariant,
-        caliperVariant,
-        onChangeCaliperVariant: setCaliperVariant,
-      }}
+      stageProps={discStageProps}
     />,
     /* 15-16: Simulasi Konstruksi Rem Tromol */
     <DrumRigLeftPage
@@ -346,181 +572,43 @@ export function App() {
       chapter="BAB I · KONSTRUKSI REM TROMOL"
       title="Cutaway Tromol & Wheel Cylinder"
       footerLeft="GAYA PENGEMBANG SEPATU & PEGAS BALIK"
-      stageProps={{
-        kind: 'drum',
-        isActivePage: isSpreadVisible(15, 16),
-        selectedPart: drumPart,
-        onSelectPart: setDrumPart,
-        pedalPercent: drumPedal,
-        setPedalPercent: setDrumPedal,
-        drumVariant,
-        onChangeDrumVariant: setDrumVariant,
-      }}
+      stageProps={drumStageProps}
     />,
     /* 17-18: Pengantar BAB II Troubleshooting (2.1-2.2 & Peta 3 Kasus) */
     <TroubleshootingIntroLeftPage key="p17" />,
     <TroubleshootingMapRightPage key="p18" onJump={jumpTo} />,
     /* 19-20: Kasus 1 — Brake Drag */
-    <CaseLeftPage
-      key="p19"
-      folio="HAL. 19"
-      caseBadge="KASUS 01 · REM SERET"
-      title="Rem Seret (Brake Drag)"
-      audioTitle="Audio Kasus 1: Analisis Rem Seret (Brake Drag)"
-      audioScript="Brake drag terjadi ketika kampas rem tetap menempel cakram setelah pedal dilepas akibat piston kaliper gagal retract, seal mengeras, atau guide pin kering."
-      symptoms={[
-        'Roda terasa berat ketika diputar',
-        'Kendaraan terasa tertahan saat berjalan',
-        'Adanya gesekan sisa antara kampas dan cakram',
-      ]}
-      causes={[
-        'Piston kaliper tidak dapat kembali (retract) optimal',
-        'Gangguan atau pengerasan pada seal piston',
-        'Guide pin kering menghambat kaliper bergeser bebas',
-      ]}
-      checks={[
-        'Putar roda bebas setelah pedal dilepas',
-        'Amati retraksi piston kaliper',
-        'Cek kondisi & kelenturan seal piston',
-        'Periksa kebebasan gerak guide pin',
-        'Periksa keausan & sisa gesekan kampas',
-      ]}
-      analysisRows={[
-        ['Roda terasa berat ketika diputar.', 'Terdapat hambatan pengereman meski pedal tidak ditekan.'],
-        ['Kampas rem masih menempel cakram.', 'Kampas tidak kembali ke posisi bebas seperti kondisi normal.'],
-        ['Piston kaliper tidak kembali optimal.', 'Menahan tekanan pada kampas; cek kondisi seal piston.'],
-        ['Guide pin macet atau kurang pelumas.', 'Menghambat gerak geser kaliper sehingga kampas terus bergesekan.'],
-      ]}
-      diagnosis="Rem seret (brake drag) akibat piston kaliper macet atau guide pin kurang pelumas."
-      fix="Bersihkan piston & ganti seal aus, lumasi guide pin, lalu uji putar bebas roda."
-    />,
+    <CaseLeftPage key="p19" folio="HAL. 19" {...CASE_CONTENT.drag} />,
     <CaseRightPage
       key="p20"
       folio="HAL. 20"
-      videoCode="VIDEO 01"
-      videoTitle="Brake Drag (Rem Seret)"
-      videoUrl="/assets/video/brake-drag.mp4"
-      videoCheckpoints={['Uji putar bebas roda', 'Cek seal & piston', 'Lumasi guide pin']}
-      stageProps={{
-        kind: 'drag',
-        isActivePage: isSpreadVisible(19, 20),
-        selectedPart: dragPart,
-        onSelectPart: setDragPart,
-        pedalPercent: dragPedal,
-        setPedalPercent: setDragPedal,
-        dragFaultActive,
-        onToggleDragFault: setDragFaultActive,
-      }}
+      videoCode={CASE_CONTENT.drag.videoCode}
+      videoTitle={CASE_CONTENT.drag.videoTitle}
+      videoUrl={CASE_CONTENT.drag.videoUrl}
+      videoCheckpoints={CASE_CONTENT.drag.videoCheckpoints}
+      stageProps={dragStageProps}
     />,
     /* 21-22: Kasus 2 — Brake Fade */
-    <CaseLeftPage
-      key="p21"
-      folio="HAL. 21"
-      caseBadge="KASUS 02 · BRAKE FADE"
-      title="Penurunan Daya Rem (Brake Fade)"
-      audioTitle="Audio Kasus 2: Analisis Brake Fade & Suhu Rem"
-      audioScript="Brake fade terjadi akibat pengereman berulang hingga suhu cakram melonjak ekstrem. Koefisien gesek kampas turun sementara dan pulih kembali setelah rem mendingin."
-      symptoms={[
-        'Daya pengereman menurun setelah rem berulang',
-        'Pedal diinjak penuh tanpa perlambatan optimal',
-        'Kemampuan rem pulih kembali saat dingin',
-      ]}
-      causes={[
-        'Akumulasi panas berlebih akibat rem berulang',
-        'Penurunan koefisien gesek kampas karena suhu tinggi',
-        'Material gesek atau cakram sudah tidak layak',
-      ]}
-      checks={[
-        'Periksa riwayat pemakaian rem berulang di turunan',
-        'Periksa ketebalan & permukaan kampas rem',
-        'Amati tanda panas berlebih pada permukaan cakram',
-        'Ukur suhu rem pakai infrared thermometer',
-        'Uji daya pengereman ulang setelah suhu turun',
-      ]}
-      analysisRows={[
-        ['Temperatur komponen meningkat pasca rem berulang.', 'Pengereman berulang menumpuk panas berlebih di komponen.'],
-        ['Daya pengereman menurun saat temperatur naik.', 'Panas tinggi menurunkan koefisien gesek material kampas.'],
-        ['Kampas tidak aus berlebih tapi daya rem turun.', 'Berkaitan dengan efek temperatur, bukan keausan fisik kampas.'],
-        ['Kemampuan pengereman membaik setelah dingin.', 'Mengonfirmasi terjadinya thermal brake fade pada sistem.'],
-      ]}
-      diagnosis="Penurunan daya pengereman (brake fade) akibat peningkatan temperatur berlebih."
-      fix="Hentikan pengereman berulang hingga dingin, periksa kelayakan kampas & cakram lalu uji ulang."
-    />,
+    <CaseLeftPage key="p21" folio="HAL. 21" {...CASE_CONTENT.fade} />,
     <CaseRightPage
       key="p22"
       folio="HAL. 22"
-      videoCode="VIDEO 02"
-      videoTitle="Brake Fade (Penurunan Daya Rem)"
-      videoUrl="/assets/video/brake-fade.mp4"
-      videoCheckpoints={['Cek suhu infrared', 'Amati efek panas', 'Uji setelah dingin']}
-      stageProps={{
-        kind: 'fade',
-        isActivePage: isSpreadVisible(21, 22),
-        selectedPart: fadePart,
-        onSelectPart: setFadePart,
-        pedalPercent: fadePedal,
-        setPedalPercent: setFadePedal,
-        fadeTempC,
-        onPumpFade: () => setFadeTempC((t) => Math.min(310, t + 45)),
-        onCoolFade: () => setFadeTempC(55),
-      }}
+      videoCode={CASE_CONTENT.fade.videoCode}
+      videoTitle={CASE_CONTENT.fade.videoTitle}
+      videoUrl={CASE_CONTENT.fade.videoUrl}
+      videoCheckpoints={CASE_CONTENT.fade.videoCheckpoints}
+      stageProps={fadeStageProps}
     />,
     /* 23-24: Kasus 3 — Gangguan Hidraulik */
-    <CaseLeftPage
-      key="p23"
-      folio="HAL. 23"
-      caseBadge="KASUS 03 · GANGGUAN HIDRAULIK"
-      title="Gangguan Hidraulik / Rem Kurang Pakem"
-      audioTitle="Audio Kasus 3: Gangguan Hidraulik & Prosedur Bleeding"
-      audioScript="Pedal rem terasa lunak atau terlalu dalam menandakan adanya udara di saluran hidraulik atau kebocoran minyak rem. Lakukan perbaikan titik bocor, ganti kampas aus, lalu bleeding hingga pedal kembali kokoh."
-      symptoms={[
-        'Jarak pengereman lebih panjang dari normal',
-        'Pedal terasa lunak (spongy) atau terlalu dalam',
-        'Bunyi grinding/squeaking atau menarik satu sisi',
-      ]}
-      causes={[
-        'Udara terperangkap di dalam saluran minyak rem',
-        'Kebocoran pada reservoir, pipa, selang, atau seal',
-        'Kampas aus atau permukaan terkontaminasi oli rem',
-      ]}
-      checks={[
-        'Periksa tinggi & kondisi minyak di reservoir',
-        'Inspeksi kebocoran selang, pipa & sambungan',
-        'Rasakan tinggi & kekerasan injakan pedal rem',
-        'Periksa gelembung udara & ketebalan kampas rem',
-      ]}
-      analysisRows={[
-        ['Pedal rem terasa lunak atau terlalu dalam.', 'Menunjukkan sistem hidraulik belum bekerja optimal.'],
-        ['Ditemukan udara dalam saluran hidraulik.', 'Udara mudah dimampatkan sehingga pedal empuk → perlu bleeding.'],
-        ['Minyak rem pada reservoir terus berkurang.', 'Adanya kehilangan volume fluida yang perlu ditelusuri lebih lanjut.'],
-        ['Kebocoran pada selang, pipa, atau sambungan.', 'Menurunkan tekanan kerja sirkuit sehingga pengereman melemah.'],
-        ['Kampas rem atau sepatu rem mengalami keausan.', 'Kemampuan komponen gesek menahan laju kendaraan menurun.'],
-      ]}
-      diagnosis="Rem kurang pakem akibat udara di saluran, kebocoran hidraulik, atau keausan komponen gesek."
-      fix="Perbaiki titik bocor, ganti kampas aus/terkontaminasi, lalu lakukan bleeding & uji jalan."
-    />,
+    <CaseLeftPage key="p23" folio="HAL. 23" {...CASE_CONTENT.hydraulic} />,
     <CaseRightPage
       key="p24"
       folio="HAL. 24"
-      videoCode="VIDEO 03"
-      videoTitle="Gangguan Sistem Hidraulik"
-      videoUrl="/assets/video/gangguan-hidraulik.mp4"
-      videoCheckpoints={['Cek level reservoir', 'Inspeksi kebocoran', 'Prosedur bleeding']}
-      stageProps={{
-        kind: 'hydraulic',
-        isActivePage: isSpreadVisible(23, 24),
-        selectedPart: hydPart,
-        onSelectPart: setHydPart,
-        pedalPercent: hydPedal,
-        setPedalPercent: setHydPedal,
-        hydraulicVariant: hydVariant,
-        onChangeHydraulicVariant: (v) => {
-          setHydVariant(v);
-          if (v === 'air') setAirBubbles(3);
-        },
-        airBubbles,
-        onBleedStep: () => setAirBubbles((b) => Math.max(0, b - 1)),
-      }}
+      videoCode={CASE_CONTENT.hydraulic.videoCode}
+      videoTitle={CASE_CONTENT.hydraulic.videoTitle}
+      videoUrl={CASE_CONTENT.hydraulic.videoUrl}
+      videoCheckpoints={CASE_CONTENT.hydraulic.videoCheckpoints}
+      stageProps={hydStageProps}
     />,
     /* 25-26: Rangkuman & Slot Game | Daftar Pustaka */
     <SummaryGameLeftPage key="p25" />,
@@ -529,6 +617,25 @@ export function App() {
     <BackCoverPage key="p27" onJump={jumpTo} />,
   ];
 
+  const renderMobilePage = (pageIdx: number): React.ReactNode => {
+    switch (pageIdx) {
+      case 9:
+        return <MobileUnifiedGeneralPage stageProps={genStageProps} />;
+      case 13:
+        return <MobileUnifiedDiscPage stageProps={discStageProps} />;
+      case 15:
+        return <MobileUnifiedDrumPage stageProps={drumStageProps} />;
+      case 19:
+        return <MobileUnifiedCasePage folio="HAL. 19–20" data={CASE_CONTENT.drag} stageProps={dragStageProps} />;
+      case 21:
+        return <MobileUnifiedCasePage folio="HAL. 21–22" data={CASE_CONTENT.fade} stageProps={fadeStageProps} />;
+      case 23:
+        return <MobileUnifiedCasePage folio="HAL. 23–24" data={CASE_CONTENT.hydraulic} stageProps={hydStageProps} />;
+      default:
+        return pages[pageIdx];
+    }
+  };
+
   const rootLayoutClass = vp.isMobileReader
     ? 'layout-mobile'
     : vp.isCompactNav
@@ -536,11 +643,13 @@ export function App() {
       : 'layout-desktop';
 
   const currentFolioLabel =
-    currentPage === 0
+    activeMobPage === 0
       ? 'SAMPUL'
-      : currentPage === 27
+      : activeMobPage === 27
         ? 'PENUTUP'
-        : `HAL. ${String(currentPage).padStart(2, '0')}`;
+        : vp.isMobileReader && MERGED_FOLIO_LABELS[activeMobPage]
+          ? MERGED_FOLIO_LABELS[activeMobPage]
+          : `HAL. ${String(currentPage).padStart(2, '0')}`;
 
   return (
     <BOOK_LAYOUT_CTX.Provider value={vp}>
@@ -559,7 +668,7 @@ export function App() {
                 </div>
                 <div className="flex items-center gap-1.5 shrink-0">
                   <span className="font-mono-tech text-[10.5px] font-bold px-2 py-0.5 rounded bg-emerald-50 border border-emerald-200 text-emerald-800">
-                    {currentFolioLabel} / 27
+                    {currentFolioLabel} · {mobStepIndex + 1}/{MOBILE_STEPS.length}
                   </span>
                   <button
                     type="button"
@@ -575,7 +684,7 @@ export function App() {
                 <div
                   className="h-full rounded-full transition-all duration-300"
                   style={{
-                    width: `${Math.max(4, Math.round((currentPage / 27) * 100))}%`,
+                    width: `${Math.max(4, Math.round((mobStepIndex / (MOBILE_STEPS.length - 1)) * 100))}%`,
                     background: 'linear-gradient(90deg, #0d9488, #10b981, #84cc16)',
                   }}
                 />
@@ -589,13 +698,13 @@ export function App() {
               className="mobile-book-stage flex-1 min-h-0 overflow-y-auto overscroll-contain px-2.5 pr-3.5 py-2.5"
             >
               <div
-                key={`mob-${currentPage}-${mobileFlip?.tick ?? 0}`}
+                key={`mob-${activeMobPage}-${mobileFlip?.tick ?? 0}`}
                 className={`relative max-w-xl mx-auto min-h-full flex flex-col ${
                   mobileFlip ? (mobileFlip.dir === 'next' ? 'mobile-flip-next' : 'mobile-flip-prev') : ''
                 }`}
               >
                 {mobileFlip && <div className="mobile-curl-overlay" aria-hidden="true" />}
-                {pages[currentPage]}
+                {renderMobilePage(activeMobPage)}
               </div>
             </div>
 
@@ -604,7 +713,7 @@ export function App() {
                 <button
                   type="button"
                   onClick={goPrev}
-                  disabled={currentPage === 0}
+                  disabled={activeMobPage === 0}
                   aria-label="Halaman sebelumnya"
                   className="font-heading flex-1 py-2 rounded-xl text-xs font-bold border border-emerald-200 bg-white text-emerald-900 disabled:opacity-40 cursor-pointer"
                 >
@@ -620,7 +729,7 @@ export function App() {
                 <button
                   type="button"
                   onClick={goNext}
-                  disabled={currentPage >= 27}
+                  disabled={activeMobPage >= 27}
                   aria-label="Halaman berikutnya"
                   className="font-heading flex-1 py-2 rounded-xl text-xs font-bold text-white disabled:opacity-40 cursor-pointer"
                   style={{ background: 'linear-gradient(135deg, #0d9488 0%, #10b981 55%, #84cc16 100%)' }}
@@ -711,7 +820,7 @@ export function App() {
 
         <TocDrawerModal
           open={tocOpen}
-          currentPage={currentPage}
+          currentPage={activeMobPage}
           onClose={() => setTocOpen(false)}
           onJump={jumpTo}
         />
