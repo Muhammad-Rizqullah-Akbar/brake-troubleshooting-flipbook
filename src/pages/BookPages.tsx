@@ -4,6 +4,7 @@ import { PageBackdrop, type BackdropVariant } from '../components/PageBackdrop';
 import { VideoSlotCard } from '../components/VideoSlotCard';
 import { ImageZoomModal, ZoomableImage } from '../components/ZoomableImage';
 import { MasterRigStage } from '../brake/MasterRigStage';
+import { useBookLayout } from '../hooks/useViewportMode';
 import {
   BIBLIOGRAPHY,
   CALIPER_TYPES,
@@ -24,6 +25,12 @@ const noFlip = {
   onTouchStart: stopFlip,
 };
 
+function BookPlane({ children }: { children: React.ReactNode }) {
+  const { isMobileReader } = useBookLayout();
+  if (isMobileReader) return <>{children}</>;
+  return <div className="book-virtual-page">{children}</div>;
+}
+
 function PageShell({
   side,
   backdrop,
@@ -42,26 +49,28 @@ function PageShell({
   const pageNum = parseInt(folio.replace(/\D/g, ''), 10) || 1;
   return (
     <div className={`flip-page-item book-page ${side === 'left' ? 'book-page-left' : 'book-page-right'}`}>
-      <PageBackdrop variant={backdrop} pageNum={pageNum} />
-      <div className="relative z-10 h-full w-full flex flex-col justify-between p-5 sm:p-7 pb-12 sm:pb-[52px]">
-        <div
-          className="flex items-center justify-between pb-2 text-[11px] font-mono-tech font-semibold tracking-wider uppercase"
-          style={{ borderBottom: '1px solid rgba(16,185,129,0.22)', color: '#047857' }}
-        >
-          <span>{chapter}</span>
-          <span>{folio}</span>
-        </div>
+      <BookPlane>
+        <PageBackdrop variant={backdrop} pageNum={pageNum} />
+        <div className="page-shell-inner relative z-10 h-full w-full flex flex-col justify-between p-5 sm:p-7 pb-10 sm:pb-[52px]">
+          <div
+            className="page-shell-header flex items-center justify-between pb-2 text-[11px] font-mono-tech font-semibold tracking-wider uppercase"
+            style={{ borderBottom: '1px solid rgba(16,185,129,0.22)', color: '#047857' }}
+          >
+            <span>{chapter}</span>
+            <span>{folio}</span>
+          </div>
 
-        <div className="flex-1 min-h-0 overflow-y-auto custom-scroll py-2.5 sm:py-3">{children}</div>
+          <div className="page-shell-body flex-1 min-h-0 overflow-y-auto custom-scroll py-2.5 sm:py-3">{children}</div>
 
-        <div
-          className="pt-1.5 pb-0.5 flex items-center justify-between text-[11px] font-mono-tech tracking-wider uppercase"
-          style={{ borderTop: '1px solid rgba(16,185,129,0.14)', color: 'rgba(15,41,30,0.68)' }}
-        >
-          <span>{footerLeft}</span>
-          <span>{folio}</span>
+          <div
+            className="page-shell-footer pt-1.5 pb-0.5 flex items-center justify-between text-[11px] font-mono-tech tracking-wider uppercase"
+            style={{ borderTop: '1px solid rgba(16,185,129,0.14)', color: 'rgba(15,41,30,0.68)' }}
+          >
+            <span>{footerLeft}</span>
+            <span>{folio}</span>
+          </div>
         </div>
-      </div>
+      </BookPlane>
     </div>
   );
 }
@@ -83,49 +92,51 @@ export function CoverFrontPage({ onOpenBook }: { onOpenBook: () => void }) {
         }
       }}
     >
-      <div className="book-cover-edges" aria-hidden="true" />
-      <PageBackdrop variant="cover-front" />
-      <div className="relative z-10 h-full w-full flex flex-col justify-between p-7 sm:p-10 pl-9 sm:pl-12">
-        <div>
-          <div className="flex items-center justify-between text-[11px] font-mono-tech font-semibold tracking-widest uppercase text-emerald-700">
-            <span>MODUL INTERAKTIF VARK · SMK OTOMOTIF</span>
-            <span>UNNES · 2026</span>
+      <BookPlane>
+        <div className="book-cover-edges" aria-hidden="true" />
+        <PageBackdrop variant="cover-front" />
+        <div className="cover-padding relative z-10 h-full w-full flex flex-col justify-between p-7 sm:p-10 pl-9 sm:pl-12">
+          <div>
+            <div className="flex items-center justify-between text-[11px] font-mono-tech font-semibold tracking-widest uppercase text-emerald-700">
+              <span>MODUL INTERAKTIF VARK · SMK OTOMOTIF</span>
+              <span>UNNES · 2026</span>
+            </div>
+
+            <h1 className="cover-title mt-4 sm:mt-5 text-[32px] sm:text-[41px] font-extrabold leading-[1.08] text-emerald-950">
+              Troubleshooting{' '}
+              <span className="text-brand-gradient">Sistem Pengereman</span>
+            </h1>
+            <p className="cover-subtitle mt-3 text-[14.5px] sm:text-[16.5px] text-emerald-900/80 max-w-[40ch] leading-relaxed">
+              Panduan visual, aural, analisis kasus, dan simulasi mekanik 3D untuk mendiagnosis rem cakram, rem tromol, dan hidraulik.
+            </p>
           </div>
 
-          <h1 className="mt-4 sm:mt-5 text-[34px] sm:text-[41px] font-extrabold leading-[1.08] text-emerald-950">
-            Troubleshooting{' '}
-            <span className="text-brand-gradient">Sistem Pengereman</span>
-          </h1>
-          <p className="mt-3 text-[15px] sm:text-[16.5px] text-emerald-900/80 max-w-[40ch] leading-relaxed">
-            Panduan visual, aural, analisis kasus, dan simulasi mekanik 3D untuk mendiagnosis rem cakram, rem tromol, dan hidraulik.
-          </p>
-        </div>
-
-        <div className="my-2 flex-1 flex items-center justify-center px-1 sm:px-2">
-          <div className="rounded-2xl p-1.5 sm:p-2 bg-white/95 border border-emerald-200/90 shadow-sm w-full overflow-hidden">
-            <img
-              src="/assets/cover-hero.jpg"
-              alt="Ilustrasi Rem Cakram Hidrolik"
-              className="w-full h-64 sm:h-[348px] object-cover object-center scale-[1.08] rounded-xl"
-            />
-          </div>
-        </div>
-
-        <div className="pt-3 border-t border-emerald-500/20 flex items-end justify-between gap-3">
-          <div className="text-xs leading-snug">
-            <div className="font-heading font-bold text-emerald-950">Niken Deby Puspita</div>
-            <div className="text-emerald-800/75 font-mono-tech text-[11px]">
-              NIM 2305050006 · Pendidikan Teknik Otomotif
+          <div className="my-2 flex-1 flex items-center justify-center px-1 sm:px-2">
+            <div className="cover-hero-box rounded-2xl p-1.5 sm:p-2 bg-white/95 border border-emerald-200/90 shadow-sm w-full overflow-hidden">
+              <img
+                src="/assets/cover-hero.jpg"
+                alt="Ilustrasi Rem Cakram Hidrolik"
+                className="cover-hero-img w-full h-56 sm:h-[348px] object-cover object-center scale-[1.08] rounded-xl"
+              />
             </div>
           </div>
-          <div className="cover-corner-hint font-heading text-xs font-bold text-emerald-700 flex items-center gap-1.5">
-            <span>Sentuh Sampul</span>
-            <span className="inline-flex w-6 h-6 rounded-full items-center justify-center text-white bg-brand-gradient">
-              →
-            </span>
+
+          <div className="pt-3 border-t border-emerald-500/20 flex items-end justify-between gap-3">
+            <div className="text-xs leading-snug">
+              <div className="font-heading font-bold text-emerald-950">Niken Deby Puspita</div>
+              <div className="text-emerald-800/75 font-mono-tech text-[11px]">
+                NIM 2305050006 · Pendidikan Teknik Otomotif
+              </div>
+            </div>
+            <div className="cover-corner-hint font-heading text-xs font-bold text-emerald-700 flex items-center gap-1.5">
+              <span>Sentuh Sampul</span>
+              <span className="inline-flex w-6 h-6 rounded-full items-center justify-center text-white bg-brand-gradient">
+                →
+              </span>
+            </div>
           </div>
         </div>
-      </div>
+      </BookPlane>
     </div>
   );
 }
@@ -198,7 +209,7 @@ export function ProfileVarkPage() {
                   caption: 'NIM 2305050006 · Prodi Pendidikan Teknik Otomotif, Universitas Negeri Semarang (nikendebyp@gmail.com)',
                 });
               }}
-              className="mt-2 w-[104px] h-[122px] rounded-md overflow-hidden border-2 border-emerald-200 bg-emerald-50 shadow-xs hover:border-emerald-500 transition-colors cursor-zoom-in shrink-0"
+              className="portrait-thumb mt-2 w-[92px] h-[108px] xl:w-[104px] xl:h-[122px] rounded-md overflow-hidden border-2 border-emerald-200 bg-emerald-50 shadow-xs hover:border-emerald-500 transition-colors cursor-zoom-in shrink-0"
               aria-label="Perbesar foto Niken Deby Puspita"
             >
               <img
@@ -237,7 +248,7 @@ export function ProfileVarkPage() {
                   caption: 'Dosen Pembimbing · Prodi Pendidikan Teknik Otomotif, Universitas Negeri Semarang',
                 });
               }}
-              className="mt-2 w-[104px] h-[122px] rounded-md overflow-hidden border-2 border-emerald-200 bg-white shadow-xs hover:border-emerald-500 transition-colors cursor-zoom-in shrink-0"
+              className="portrait-thumb mt-2 w-[92px] h-[108px] xl:w-[104px] xl:h-[122px] rounded-md overflow-hidden border-2 border-emerald-200 bg-white shadow-xs hover:border-emerald-500 transition-colors cursor-zoom-in shrink-0"
               aria-label="Perbesar foto Dr. Eng. Ir. Rizqi Fitri Naryanto"
             >
               <img
@@ -295,21 +306,25 @@ export function ProfileVarkPage() {
 }
 
 /* PAGE 02: KATA PENGANTAR & DAFTAR ISI INTERAKTIF */
+export const TOC_ITEMS = [
+  { bab: '00', title: 'Sampul Depan', page: 0, tag: 'Cover' },
+  { bab: '01', title: 'Profil Penulis, Pembimbing & VARK', page: 1, tag: 'Hal. 01–02' },
+  { bab: '1.1–1.3', title: 'Pengertian, Fisika & Cara Kerja Sistem Rem', page: 3, tag: 'Hal. 03–04' },
+  { bab: '1.4', title: 'Macam Sistem: Rem Cakram & Rem Tromol', page: 5, tag: 'Hal. 05–06' },
+  { bab: '1.5A', title: 'Brake Booster, Master Cylinder & Reservoir', page: 7, tag: 'Hal. 07–08' },
+  { bab: '1.5B', title: 'Komponen Umum Penyalur & Model 3D', page: 9, tag: 'Hal. 09–10' },
+  { bab: '1.5C', title: 'Anatomi Lengkap Rem Cakram & Rem Tromol', page: 11, tag: 'Hal. 11–12' },
+  { bab: '1.5D', title: 'Simulasi Konstruksi Rem Cakram (4 Rotor)', page: 13, tag: 'Hal. 13–14' },
+  { bab: '1.5E', title: 'Simulasi Konstruksi Rem Tromol (5 Tipe)', page: 15, tag: 'Hal. 15–16' },
+  { bab: '2.1–2.2', title: 'Konsep, 6 Tahap & Peta Troubleshooting', page: 17, tag: 'Hal. 17–18' },
+  { bab: 'KASUS 1', title: 'Rem Seret (Brake Drag)', page: 19, tag: 'Hal. 19–20' },
+  { bab: 'KASUS 2', title: 'Penurunan Daya Rem (Brake Fade)', page: 21, tag: 'Hal. 21–22' },
+  { bab: 'KASUS 3', title: 'Gangguan Hidraulik & Bleeding', page: 23, tag: 'Hal. 23–24' },
+  { bab: 'BAB III', title: 'Rangkuman, Game & Daftar Pustaka', page: 25, tag: 'Hal. 25–26' },
+] as const;
+
 export function TocRightPage({ onJump }: { onJump: (pageIndex: number) => void }) {
-  const toc = [
-    { bab: '1.1–1.3', title: 'Pengertian, Fisika & Cara Kerja Sistem Rem', page: 3, tag: 'Hal. 03–04' },
-    { bab: '1.4', title: 'Macam Sistem: Rem Cakram & Rem Tromol', page: 5, tag: 'Hal. 05–06' },
-    { bab: '1.5A', title: 'Brake Booster, Master Cylinder & Reservoir', page: 7, tag: 'Hal. 07–08' },
-    { bab: '1.5B', title: 'Komponen Umum Penyalur & Model 3D', page: 9, tag: 'Hal. 09–10' },
-    { bab: '1.5C', title: 'Anatomi Lengkap Rem Cakram & Rem Tromol', page: 11, tag: 'Hal. 11–12' },
-    { bab: '1.5D', title: 'Simulasi Konstruksi Rem Cakram (4 Rotor)', page: 13, tag: 'Hal. 13–14' },
-    { bab: '1.5E', title: 'Simulasi Konstruksi Rem Tromol (5 Tipe)', page: 15, tag: 'Hal. 15–16' },
-    { bab: '2.1–2.2', title: 'Konsep, 6 Tahap & Peta Troubleshooting', page: 17, tag: 'Hal. 17–18' },
-    { bab: 'KASUS 1', title: 'Rem Seret (Brake Drag)', page: 19, tag: 'Hal. 19–20' },
-    { bab: 'KASUS 2', title: 'Penurunan Daya Rem (Brake Fade)', page: 21, tag: 'Hal. 21–22' },
-    { bab: 'KASUS 3', title: 'Gangguan Hidraulik & Bleeding', page: 23, tag: 'Hal. 23–24' },
-    { bab: 'BAB III', title: 'Rangkuman, Game & Daftar Pustaka', page: 25, tag: 'Hal. 25–26' },
-  ];
+  const toc = TOC_ITEMS.filter((item) => item.page >= 3);
 
   return (
     <PageShell side="right" backdrop="toc" chapter="KATA PENGANTAR & DAFTAR ISI" folio="HAL. 02" footerLeft="KLIK SUB-BAB UNTUK LOMPAT CEPAT">
@@ -433,7 +448,7 @@ export function HydraulicFlowRightPage() {
               alt="Diagram Cara Kerja Sistem Pengereman"
               title="Diagram Alur Cara Kerja Sistem Pengereman"
               caption="Urutan gaya tekan pedal -> tekanan hidraulik master cylinder -> aksi pada rem cakram dan rem tromol -> kendaraan berhenti."
-              className="w-full h-auto max-h-[218px] object-contain mx-auto rounded-lg"
+              className="diagram-img w-full h-auto max-h-[205px] object-contain mx-auto rounded-lg"
             />
           </div>
 
@@ -481,7 +496,7 @@ export function DiscConceptLeftPage() {
                 alt="Cara Kerja Rem Cakram"
                 title="5 Tahap Cara Kerja Rem Cakram"
                 caption="Pedal ditekan -> tekanan hidraulik -> piston kaliper bergerak -> kampas menjepit kedua sisi cakram -> roda melambat."
-                className="w-full h-28 sm:h-32 object-contain"
+                className="diagram-img w-full h-28 sm:h-32 object-contain"
               />
               <div className="font-heading text-[13px] font-extrabold text-emerald-950 mt-1.5">5 Tahap Kerja Rem Cakram</div>
             </div>
@@ -623,7 +638,7 @@ export function BoosterDetailLeftPage() {
               alt="Diagram Cara Kerja Brake Booster"
               title="5 Tahap Penguatan Gaya Brake Booster"
               caption="Vakum intake manifold dan udara atmosfer menggerakkan diafragma untuk memperbesar gaya tekan ke master cylinder."
-              className="w-full h-36 sm:h-[156px] object-contain mx-auto"
+              className="diagram-img w-full h-36 sm:h-[156px] object-contain mx-auto"
             />
           </div>
 
@@ -671,7 +686,7 @@ export function MasterCylinderRightPage() {
                 alt="Single vs Tandem Master Cylinder"
                 title="Perbandingan Single vs Tandem Master Cylinder"
                 caption="Single hanya 1 sirkuit, sedangkan Tandem memakai 2 piston dan 2 sirkuit independen demi keamanan ganda."
-                className="w-full h-32 sm:h-[138px] object-contain"
+                className="diagram-img w-full h-32 sm:h-[138px] object-contain"
               />
               <div className="font-heading text-[13.5px] font-extrabold text-emerald-950 mt-1.5">Single vs Tandem Master</div>
               <p className="text-xs text-emerald-900/80 leading-snug mt-0.5">
@@ -723,7 +738,7 @@ function PartDetailCard({ rigKind, partId }: { rigKind: RigKind; partId: string 
         title={`${part.code} · ${part.name}`}
         caption={`${part.spec} — ${part.summary}`}
         wrapperClassName="w-full rounded-lg bg-emerald-50/55 border border-emerald-100 p-1.5 flex items-center justify-center"
-        className="w-full h-24 sm:h-[112px] object-contain rounded"
+        className="diagram-img w-full h-24 sm:h-[112px] object-contain rounded"
       />
       <div className="mt-2 min-w-0">
         <div className="flex items-center justify-between gap-2">
@@ -790,7 +805,7 @@ export function DiscAnatomyLeftPage() {
                 alt="Anatomi Berlabel Sistem Rem Cakram"
                 title="Anatomi Berlabel Rem Cakram"
                 caption="Pemetaan Bleeder Valve, Caliper, Hardware, Brake Pad, Guide Pin/Sleeve, Bracket, dan Brake Rotor."
-                className="w-full h-32 sm:h-36 object-contain"
+                className="diagram-img w-full h-32 sm:h-36 object-contain"
               />
               <div className="font-heading text-xs font-bold text-emerald-950 mt-1">Peta Anatomi Berlabel</div>
             </div>
@@ -1230,7 +1245,7 @@ export function CaseLeftPage({
             <h2 className="mt-0.5 text-[20px] sm:text-[21px] font-extrabold text-emerald-950 leading-tight">{title}</h2>
           </div>
 
-          <div className="grid grid-cols-2 gap-2 text-[11.5px] sm:text-xs leading-snug">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11.5px] sm:text-xs leading-snug">
             <div className="rounded-xl p-2 bg-white border border-emerald-200">
               <div className="font-heading text-[12.5px] font-extrabold text-emerald-800">Gejala Utama</div>
               <ul className="mt-0.5 space-y-0.5 text-emerald-950/85">
@@ -1251,7 +1266,7 @@ export function CaseLeftPage({
 
           <div className="rounded-xl p-2 bg-emerald-50/80 border border-emerald-200">
             <div className="font-heading text-[11.5px] font-extrabold text-emerald-900 uppercase mb-0.5">Langkah Pemeriksaan Komponen</div>
-            <div className="grid grid-cols-2 gap-x-2.5 gap-y-0.5 text-[11px] sm:text-[11.5px] text-emerald-950/90 leading-snug">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-2.5 gap-y-0.5 text-[11px] sm:text-[11.5px] text-emerald-950/90 leading-snug">
               {checks.map((ck, idx) => (
                 <div key={idx}>
                   <span className="font-mono-tech font-bold text-emerald-700">{idx + 1}.</span> {ck}
@@ -1395,43 +1410,45 @@ export function BibliographyRightPage() {
 export function BackCoverPage({ onJump }: { onJump: (pageIndex: number) => void }) {
   return (
     <div className="flip-page-item book-cover-front" data-density="hard">
-      <PageBackdrop variant="cover-back" />
-      <div className="relative z-10 h-full w-full flex flex-col justify-between p-8 sm:p-11 pl-10 sm:pl-12">
-        <div className="flex items-center justify-between text-[11px] font-mono-tech font-semibold tracking-widest uppercase text-emerald-700">
-          <span>SELESAI · MODUL VARK</span>
-          <span>HAL. 27 / 27</span>
-        </div>
+      <BookPlane>
+        <PageBackdrop variant="cover-back" />
+        <div className="cover-padding relative z-10 h-full w-full flex flex-col justify-between p-8 sm:p-11 pl-10 sm:pl-12">
+          <div className="flex items-center justify-between text-[11px] font-mono-tech font-semibold tracking-widest uppercase text-emerald-700">
+            <span>SELESAI · MODUL VARK</span>
+            <span>HAL. 27 / 27</span>
+          </div>
 
-        <div className="my-auto max-w-[38ch]">
-          <span className="font-mono-tech inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold text-white bg-brand-gradient">
-            TEKNIK OTOMOTIF SMK
-          </span>
-          <h2 className="mt-3 text-[26px] sm:text-[33px] font-extrabold text-emerald-950 leading-tight">
-            Siap Lanjut ke Tahap Game Interaktif &amp; Pemasangan Media Asli
-          </h2>
-          <p className="mt-2.5 text-[13.5px] sm:text-[15px] text-emerald-900/75 leading-relaxed">
-            Seluruh alur materi BAB I–III yang mendalam dan terpartisi rapi, seluruh 35 gambar komponen &amp; diagram asli, serta 6 anatomi 3D sudah tersusun utuh.
-          </p>
-          <div className="mt-5" {...noFlip}>
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                onJump(0);
-              }}
-              className="font-heading px-4.5 py-2.5 rounded-lg text-[13px] font-bold text-white cursor-pointer shadow-sm"
-              style={{ background: 'linear-gradient(135deg, #0d9488, #10b981, #84cc16)' }}
-            >
-              ↺ Tutup Buku ke Sampul Depan
-            </button>
+          <div className="my-auto max-w-[38ch]">
+            <span className="font-mono-tech inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold text-white bg-brand-gradient">
+              TEKNIK OTOMOTIF SMK
+            </span>
+            <h2 className="mt-3 text-[26px] sm:text-[33px] font-extrabold text-emerald-950 leading-tight">
+              Siap Lanjut ke Tahap Game Interaktif &amp; Pemasangan Media Asli
+            </h2>
+            <p className="mt-2.5 text-[13.5px] sm:text-[15px] text-emerald-900/75 leading-relaxed">
+              Seluruh alur materi BAB I–III yang mendalam dan terpartisi rapi, seluruh 35 gambar komponen &amp; diagram asli, serta 6 anatomi 3D sudah tersusun utuh.
+            </p>
+            <div className="mt-5" {...noFlip}>
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onJump(0);
+                }}
+                className="font-heading px-4.5 py-2.5 rounded-lg text-[13px] font-bold text-white cursor-pointer shadow-sm"
+                style={{ background: 'linear-gradient(135deg, #0d9488, #10b981, #84cc16)' }}
+              >
+                ↺ Tutup Buku ke Sampul Depan
+              </button>
+            </div>
+          </div>
+
+          <div className="pt-3 border-t border-emerald-500/20 flex items-center justify-between text-[11px] font-mono-tech text-emerald-800/70">
+            <span>NIKEN DEBY PUSPITA · UNNES</span>
+            <span>2026</span>
           </div>
         </div>
-
-        <div className="pt-3 border-t border-emerald-500/20 flex items-center justify-between text-[11px] font-mono-tech text-emerald-800/70">
-          <span>NIKEN DEBY PUSPITA · UNNES</span>
-          <span>2026</span>
-        </div>
-      </div>
+      </BookPlane>
     </div>
   );
 }

@@ -357,6 +357,9 @@ export function MasterRigStage({
       renderer.setSize(rw, rh, false);
       camera.aspect = rw / rh;
       camera.updateProjectionMatrix();
+      const boxW = canvasEl.getBoundingClientRect().width;
+      const visualScale = boxW > 0 ? boxW / rw : 1;
+      controls.rotateSpeed = 0.85 * Math.max(0.45, Math.min(1.15, visualScale));
     });
     ro.observe(host);
 
@@ -515,7 +518,7 @@ export function MasterRigStage({
         >
           <div
             ref={stageHostRef}
-            className={`w-full rounded-lg overflow-hidden ${compact ? 'h-[192px] sm:h-[212px]' : 'h-[280px] sm:h-[318px]'}`}
+            className={`rig-viewport w-full rounded-lg overflow-hidden ${compact ? 'rig-viewport-compact h-[192px] sm:h-[212px]' : 'h-[250px] sm:h-[312px]'}`}
             style={{ touchAction: 'none', userSelect: 'none' }}
           >
             {webglUnavailable && (
@@ -715,7 +718,7 @@ export function MasterRigStage({
             <span className="font-mono-tech">{parts.length} Komponen</span>
           </div>
         </div>
-        <div className="grid grid-cols-4 gap-1.5">
+        <div className="rig-parts-grid grid grid-cols-2 sm:grid-cols-4 gap-1.5">
           {parts.map((p) => {
             const active = selectedPart === p.id;
             return (

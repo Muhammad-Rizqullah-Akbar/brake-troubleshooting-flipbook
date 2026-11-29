@@ -119,7 +119,7 @@ export function VideoSlotCard({
       )}
 
       {isDirectVideo ? (
-        <div className="flex items-center gap-2.5 rounded-lg p-1.5 border border-emerald-200/80 bg-emerald-50/55">
+        <div className="flex flex-col sm:flex-row sm:items-center gap-2 rounded-lg p-1.5 border border-emerald-200/80 bg-emerald-50/55">
           <div
             role="button"
             tabIndex={0}
@@ -135,7 +135,7 @@ export function VideoSlotCard({
                 setModalOpen(true);
               }
             }}
-            className="group relative w-36 sm:w-40 aspect-video rounded-md overflow-hidden bg-emerald-950 border border-emerald-300 shrink-0 cursor-pointer"
+            className="group relative w-full sm:w-36 aspect-video rounded-md overflow-hidden bg-emerald-950 border border-emerald-300 shrink-0 cursor-pointer"
           >
             <video
               src={embedUrl}

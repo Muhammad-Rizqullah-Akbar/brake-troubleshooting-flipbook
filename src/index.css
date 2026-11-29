@@ -284,6 +284,11 @@ input[type="range"].emerald-slider::-moz-range-thumb {
   stroke-width: 1.4px;
 }
 
+.custom-scroll {
+  touch-action: pan-y;
+  -webkit-overflow-scrolling: touch;
+}
+
 .custom-scroll::-webkit-scrollbar {
   width: 4px;
   height: 4px;
@@ -292,4 +297,88 @@ input[type="range"].emerald-slider::-moz-range-thumb {
 .custom-scroll::-webkit-scrollbar-thumb {
   background: rgba(16, 185, 129, 0.3);
   border-radius: 999px;
+}
+
+/* ── Canonical Proportional Book Page Scaler (Tablet, Laptop 1024px, Desktop) ── */
+.book-virtual-page {
+  width: 660px;
+  height: 860px;
+  transform: scale(var(--page-scale, 1));
+  transform-origin: top left;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Dedicated Mobile Reader Styling (Portrait & Phone Landscape) ── */
+.layout-mobile .book-page {
+  border-radius: 16px;
+  height: auto;
+  min-height: 100%;
+  box-shadow: 0 10px 28px -10px rgba(6, 78, 59, 0.18), 0 0 0 1px rgba(16, 185, 129, 0.22);
+}
+
+.layout-mobile .book-cover-front {
+  border-radius: 16px;
+  min-height: 100%;
+  height: auto;
+}
+
+.layout-mobile .page-shell-inner {
+  padding: 14px 15px 22px !important;
+  height: auto !important;
+  min-height: 100% !important;
+}
+
+.layout-mobile .page-shell-body {
+  overflow: visible !important;
+  padding-top: 10px !important;
+  padding-bottom: 12px !important;
+}
+
+.layout-mobile .cover-padding {
+  padding: 20px 18px 20px 24px !important;
+  min-height: calc(100dvh - 134px);
+}
+
+.layout-mobile .cover-title {
+  font-size: 28px !important;
+  line-height: 1.08 !important;
+}
+
+.layout-mobile .cover-hero-img {
+  height: 205px !important;
+}
+
+.layout-mobile .portrait-thumb {
+  width: 86px !important;
+  height: 102px !important;
+}
+
+.layout-mobile .rig-viewport {
+  height: 228px !important;
+}
+
+.layout-mobile .rig-viewport.rig-viewport-compact {
+  height: 194px !important;
+}
+
+.layout-mobile .rig-parts-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 6px !important;
+}
+
+@media (max-height: 540px) and (orientation: landscape) {
+  .layout-mobile .cover-padding {
+    min-height: auto;
+    padding: 14px 18px 14px 22px !important;
+  }
+  .layout-mobile .cover-hero-img {
+    height: 140px !important;
+  }
+  .layout-mobile .rig-viewport,
+  .layout-mobile .rig-viewport.rig-viewport-compact {
+    height: 175px !important;
+  }
 }

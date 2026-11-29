@@ -623,7 +623,12 @@ export function PageBackdrop({ variant, pageNum = 1 }: { variant: BackdropVarian
   const pal = palettes[(pageNum - 1) % palettes.length]!;
 
   return (
-    <svg viewBox="0 0 560 740" preserveAspectRatio="none" className="absolute inset-0 w-full h-full pointer-events-none z-0" aria-hidden="true">
+    <div className="absolute inset-0 pointer-events-none z-0 overflow-hidden bg-white" aria-hidden="true">
+      <svg
+        viewBox="0 0 560 740"
+        preserveAspectRatio="xMidYMax slice"
+        className="w-full h-full"
+      >
       <defs>
         <linearGradient
           id={sunWashId}
@@ -694,6 +699,7 @@ export function PageBackdrop({ variant, pageNum = 1 }: { variant: BackdropVarian
 
       {/* Foreground Shaded Urban Street & Moving Car (Hal. 01 -> 18) */}
       <BottomCarTrack pageNum={pageNum} trackGradId={trackGradId} carGradId={carGradId} />
-    </svg>
+      </svg>
+    </div>
   );
 }
