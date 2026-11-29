@@ -2,6 +2,7 @@ import * as React from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+import { useBookLayout } from '../hooks/useViewportMode';
 import { Plate } from '../components/iso/react/draw';
 import { ImageZoomModal } from '../components/ZoomableImage';
 import {
@@ -64,6 +65,7 @@ export function MasterRigStage({
   airBubbles = 3,
   onBleedStep,
 }: MasterRigStageProps) {
+  const { isMobileReader } = useBookLayout();
   const parts = RIG_PARTS[kind];
   const activePart = parts.find((p) => p.id === selectedPart) ?? parts[0]!;
 
@@ -753,6 +755,43 @@ export function MasterRigStage({
             );
           })}
         </div>
+
+        {/* Inline Selected Part Explanation Card for 1-Page Mobile Reader */}
+        {isMobileReader && (
+          <div className="mt-2.5 rounded-xl p-2.5 bg-white border-2 border-emerald-500/30 shadow-2xs flex items-start gap-2.5">
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                setPhotoModalOpen(true);
+              }}
+              aria-label={`Perbesar foto ${activePart.name}`}
+              className="w-16 h-16 rounded-lg bg-emerald-50/70 border border-emerald-200 p-1 shrink-0 cursor-zoom-in overflow-hidden"
+            >
+              <img
+                src={activePart.image}
+                alt={activePart.name}
+                className="w-full h-full object-contain rounded"
+              />
+            </button>
+            <div className="min-w-0 flex-1">
+              <div className="flex flex-wrap items-center justify-between gap-1">
+                <span className="font-mono-tech text-[10.5px] font-bold text-emerald-700">
+                  {activePart.code} · DETAIL PART
+                </span>
+                <span className="font-mono-tech text-[10px] font-semibold px-1.5 py-0.5 rounded bg-emerald-50 text-teal-800 border border-emerald-200">
+                  {activePart.spec}
+                </span>
+              </div>
+              <div className="font-heading text-[14.5px] font-extrabold text-emerald-950 leading-snug mt-0.5">
+                {activePart.name}
+              </div>
+              <p className="text-[12.5px] leading-relaxed text-emerald-950/85 mt-1">
+                {activePart.summary}
+              </p>
+            </div>
+          </div>
+        )}
       </div>
 
       <ImageZoomModal
