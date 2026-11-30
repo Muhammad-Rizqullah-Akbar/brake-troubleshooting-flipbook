@@ -142,7 +142,7 @@ export function CoverFrontPage({ onOpenBook }: { onOpenBook: () => void }) {
   );
 }
 
-/* PAGE 01: PROFIL PENULIS, PETUNJUK BELAJAR & VARK */
+/* PAGE 01: PROFIL PENULIS & DOSEN PEMBIMBING */
 export function ProfileVarkPage() {
   const [zoomMedia, setZoomMedia] = React.useState<{
     src: string;
@@ -151,146 +151,118 @@ export function ProfileVarkPage() {
     caption: string;
   } | null>(null);
 
-  const vark = [
-    { key: 'V', name: 'Visual', desc: 'Memahami materi melalui gambar, diagram alur & model 3D.', grad: 'linear-gradient(135deg,#0d9488,#10b981)' },
-    { key: 'A', name: 'Aural', desc: 'Menyimak narasi audio sub-bab & 3 video studi kasus.', grad: 'linear-gradient(135deg,#059669,#84cc16)' },
-    { key: 'R', name: 'Read / Write', desc: 'Membaca uraian terstruktur, tabel analisis & rangkuman.', grad: 'linear-gradient(135deg,#10b981,#14b8a6)' },
-    { key: 'K', name: 'Kinesthetic', desc: 'Menguji injak pedal, variasi rotor/tromol & uji bleeding.', grad: 'linear-gradient(135deg,#65a30d,#10b981)' },
-  ];
-
-  const studyTips = [
-    'Baca petunjuk & ikuti materi secara berurutan dari BAB I ke BAB II.',
-    'Perhatikan gambar komponen, diagram alur, audio, dan simulasi.',
-    'Catat istilah teknis & tanyakan kepada guru jika ada bagian sulit.',
-  ];
-
   return (
-    <PageShell side="left" backdrop="profile" chapter="PENDAHULUAN · PROFIL & VARK" folio="HAL. 01" footerLeft="UNIVERSITAS NEGERI SEMARANG">
-      <div className="space-y-2.5">
-        <div className="flex items-center justify-between gap-2">
-          <div className="text-[11px] font-mono-tech font-bold tracking-wider uppercase text-emerald-700">
-            Profil Penulis &amp; Dosen Pembimbing
-          </div>
-          <button
-            type="button"
-            onClick={(e) => {
-              e.stopPropagation();
-              setZoomMedia({
-                src: '/assets/docx/image14.png',
-                alt: 'Poster Profil Penulis & Dosen Pembimbing',
-                title: 'Poster Profil Penulis & Dosen Pembimbing',
-                caption: 'Niken Deby Puspita (2305050006) · Pembimbing: Dr. Eng. Ir. Rizqi Fitri Naryanto, S.T., M.Eng',
-              });
-            }}
-            className="font-heading px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:border-emerald-500 cursor-pointer shrink-0"
-            {...noFlip}
-          >
-            Poster Profil
-          </button>
-        </div>
-
-        {/* 2-Kolom Sejajar: Kiri = Mahasiswa Penulis, Kanan = Dosen Pembimbing (Foto Kotak/Rectangle) */}
-        <div className="grid grid-cols-2 gap-2.5" {...noFlip}>
-          {/* KIRI: MAHASISWA / PENULIS MODUL */}
-          <div className="rounded-xl p-2.5 sm:p-3 bg-white border border-emerald-200 shadow-2xs flex flex-col items-center text-center">
-            <span
-              className="font-mono-tech text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded text-white"
-              style={{ background: 'linear-gradient(135deg, #0d9488, #10b981)' }}
-            >
-              Penulis · Mahasiswa
-            </span>
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                setZoomMedia({
-                  src: '/assets/profile-niken.png',
-                  alt: 'Niken Deby Puspita',
-                  title: 'Niken Deby Puspita · Penulis Modul Skripsi',
-                  caption: 'NIM 2305050006 · Prodi Pendidikan Teknik Otomotif, Universitas Negeri Semarang (nikendebyp@gmail.com)',
-                });
-              }}
-              className="portrait-thumb mt-2 w-[92px] h-[108px] xl:w-[104px] xl:h-[122px] rounded-md overflow-hidden border-2 border-emerald-200 bg-emerald-50 shadow-xs hover:border-emerald-500 transition-colors cursor-zoom-in shrink-0"
-              aria-label="Perbesar foto Niken Deby Puspita"
-            >
-              <img
-                src="/assets/profile-niken.png"
-                alt="Foto Penulis Niken Deby Puspita"
-                className="w-full h-full object-cover object-top"
-              />
-            </button>
-            <div className="mt-2 font-heading text-[14.5px] font-extrabold text-emerald-950 leading-snug">
-              Niken Deby Puspita
-            </div>
-            <div className="mt-0.5 font-mono-tech text-[11px] font-semibold text-emerald-700">
-              NIM 2305050006
-            </div>
-            <div className="mt-0.5 text-[11.5px] text-emerald-900/80 leading-snug">
-              Pendidikan Teknik Otomotif · UNNES
-            </div>
-          </div>
-
-          {/* KANAN: DOSEN PEMBIMBING */}
-          <div className="rounded-xl p-2.5 sm:p-3 bg-emerald-50/75 border border-emerald-200 shadow-2xs flex flex-col items-center text-center">
-            <span
-              className="font-mono-tech text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded text-white"
-              style={{ background: 'linear-gradient(135deg, #059669, #84cc16)' }}
-            >
-              Dosen Pembimbing
-            </span>
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                setZoomMedia({
-                  src: '/assets/profile-dospem.png',
-                  alt: 'Dr. Eng. Ir. Rizqi Fitri Naryanto, S.T., M.Eng',
-                  title: 'Dr. Eng. Ir. Rizqi Fitri Naryanto, S.T., M.Eng',
-                  caption: 'Dosen Pembimbing · Prodi Pendidikan Teknik Otomotif, Universitas Negeri Semarang',
-                });
-              }}
-              className="portrait-thumb mt-2 w-[92px] h-[108px] xl:w-[104px] xl:h-[122px] rounded-md overflow-hidden border-2 border-emerald-200 bg-white shadow-xs hover:border-emerald-500 transition-colors cursor-zoom-in shrink-0"
-              aria-label="Perbesar foto Dr. Eng. Ir. Rizqi Fitri Naryanto"
-            >
-              <img
-                src="/assets/profile-dospem.png"
-                alt="Foto Dosen Pembimbing Dr. Eng. Ir. Rizqi Fitri Naryanto"
-                className="w-full h-full object-cover object-top"
-              />
-            </button>
-            <div className="mt-2 font-heading text-[13.5px] font-extrabold text-emerald-950 leading-snug">
-              Dr. Eng. Ir. Rizqi Fitri Naryanto, S.T., M.Eng
-            </div>
-            <div className="mt-1 text-[11.5px] text-emerald-900/80 leading-snug">
-              Prodi Pendidikan Teknik Otomotif · UNNES
-            </div>
-          </div>
-        </div>
-
-        <div className="rounded-xl p-2.5 sm:p-3 bg-white border border-emerald-200/85">
-          <h2 className="text-[17.5px] font-extrabold text-emerald-950 leading-tight">Petunjuk Penggunaan Buku (VARK)</h2>
-          <ul className="mt-1 space-y-0.5 text-xs sm:text-[12.5px] text-emerald-900/85 leading-snug">
-            {studyTips.map((tip, i) => (
-              <li key={i}>• {tip}</li>
-            ))}
-          </ul>
-        </div>
-
-        <div className="grid grid-cols-2 gap-2">
-          {vark.map((item) => (
-            <div key={item.key} className="rounded-xl p-2 sm:p-2.5 bg-white border border-emerald-100 shadow-2xs flex gap-2 items-start">
-              <span
-                className="w-7 h-7 rounded-lg text-xs font-mono-tech font-extrabold text-white flex items-center justify-center shrink-0"
-                style={{ background: item.grad }}
-              >
-                {item.key}
+    <PageShell side="left" backdrop="profile" chapter="PENDAHULUAN · PROFIL" folio="HAL. 01" footerLeft="UNIVERSITAS NEGERI SEMARANG">
+      <div className="min-h-full flex flex-col justify-between gap-3">
+        <div className="space-y-3">
+          <div className="flex items-center justify-between gap-2">
+            <div>
+              <span className="font-mono-tech inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold text-white bg-brand-gradient">
+                TIM PENYUSUN MODUL
               </span>
-              <div>
-                <div className="font-heading text-[14px] font-bold text-emerald-950">{item.name}</div>
-                <div className="text-[11.5px] leading-snug text-emerald-900/80 mt-0.5">{item.desc}</div>
+              <h2 className="mt-1.5 text-[22px] sm:text-[23px] font-extrabold text-emerald-950 leading-tight">
+                Profil Penulis &amp; Dosen Pembimbing
+              </h2>
+            </div>
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                setZoomMedia({
+                  src: '/assets/docx/image14.png',
+                  alt: 'Poster Profil Penulis & Dosen Pembimbing',
+                  title: 'Poster Profil Penulis & Dosen Pembimbing',
+                  caption: 'Niken Deby Puspita (2305050006) · Pembimbing: Dr. Eng. Ir. Rizqi Fitri Naryanto, S.T., M.Eng',
+                });
+              }}
+              className="font-heading px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:border-emerald-500 cursor-pointer shrink-0"
+              {...noFlip}
+            >
+              Poster Profil
+            </button>
+          </div>
+
+          <div className="grid grid-cols-2 gap-3" {...noFlip}>
+            <div className="rounded-xl p-3 sm:p-4 bg-white border border-emerald-200 shadow-2xs flex flex-col items-center text-center">
+              <span
+                className="font-mono-tech text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded text-white"
+                style={{ background: 'linear-gradient(135deg, #0d9488, #10b981)' }}
+              >
+                Penulis · Mahasiswa
+              </span>
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setZoomMedia({
+                    src: '/assets/profile-niken.png',
+                    alt: 'Niken Deby Puspita',
+                    title: 'Niken Deby Puspita · Penulis Modul',
+                    caption: 'NIM 2305050006 · Prodi Pendidikan Teknik Otomotif, Universitas Negeri Semarang (nikendebyp@gmail.com)',
+                  });
+                }}
+                className="portrait-thumb mt-3 w-[106px] h-[126px] xl:w-[118px] xl:h-[140px] rounded-lg overflow-hidden border-2 border-emerald-200 bg-emerald-50 shadow-xs hover:border-emerald-500 transition-colors cursor-zoom-in shrink-0"
+                aria-label="Perbesar foto Niken Deby Puspita"
+              >
+                <img
+                  src="/assets/profile-niken.png"
+                  alt="Foto Penulis Niken Deby Puspita"
+                  className="w-full h-full object-cover object-top"
+                />
+              </button>
+              <div className="mt-3 font-heading text-[15px] font-extrabold text-emerald-950 leading-snug">
+                Niken Deby Puspita
+              </div>
+              <div className="mt-0.5 font-mono-tech text-[11.5px] font-semibold text-emerald-700">
+                NIM 2305050006
+              </div>
+              <div className="mt-1 text-[12px] text-emerald-900/80 leading-snug">
+                Pendidikan Teknik Otomotif · Universitas Negeri Semarang
               </div>
             </div>
-          ))}
+
+            <div className="rounded-xl p-3 sm:p-4 bg-emerald-50/75 border border-emerald-200 shadow-2xs flex flex-col items-center text-center">
+              <span
+                className="font-mono-tech text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded text-white"
+                style={{ background: 'linear-gradient(135deg, #059669, #84cc16)' }}
+              >
+                Dosen Pembimbing
+              </span>
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setZoomMedia({
+                    src: '/assets/profile-dospem.png',
+                    alt: 'Dr. Eng. Ir. Rizqi Fitri Naryanto, S.T., M.Eng',
+                    title: 'Dr. Eng. Ir. Rizqi Fitri Naryanto, S.T., M.Eng',
+                    caption: 'Dosen Pembimbing · Prodi Pendidikan Teknik Otomotif, Universitas Negeri Semarang',
+                  });
+                }}
+                className="portrait-thumb mt-3 w-[106px] h-[126px] xl:w-[118px] xl:h-[140px] rounded-lg overflow-hidden border-2 border-emerald-200 bg-white shadow-xs hover:border-emerald-500 transition-colors cursor-zoom-in shrink-0"
+                aria-label="Perbesar foto Dr. Eng. Ir. Rizqi Fitri Naryanto"
+              >
+                <img
+                  src="/assets/profile-dospem.png"
+                  alt="Foto Dosen Pembimbing Dr. Eng. Ir. Rizqi Fitri Naryanto"
+                  className="w-full h-full object-cover object-top"
+                />
+              </button>
+              <div className="mt-3 font-heading text-[14px] font-extrabold text-emerald-950 leading-snug">
+                Dr. Eng. Ir. Rizqi Fitri Naryanto, S.T., M.Eng
+              </div>
+              <div className="mt-1 text-[12px] text-emerald-900/80 leading-snug">
+                Prodi Pendidikan Teknik Otomotif · Universitas Negeri Semarang
+              </div>
+            </div>
+          </div>
+
+          <div className="rounded-xl p-3 sm:p-3.5 bg-white border border-emerald-200/90 text-[12.5px] sm:text-[13px] leading-relaxed text-emerald-950/85 space-y-1">
+            <div className="font-heading text-[14px] font-extrabold text-emerald-950">Identitas Modul Pembelajaran</div>
+            <div>• <strong>Judul:</strong> Modul Flipbook Interaktif Berbasis VARK — Troubleshooting Sistem Pengereman Kendaraan</div>
+            <div>• <strong>Sasaran:</strong> Peserta Didik SMK Program Keahlian Teknik Otomotif</div>
+            <div>• <strong>Cakupan:</strong> Dasar Sistem Rem (Cakram &amp; Tromol), Model 3D Interaktif, serta 3 Studi Kasus Troubleshooting</div>
+          </div>
         </div>
       </div>
 
@@ -306,58 +278,178 @@ export function ProfileVarkPage() {
   );
 }
 
-/* PAGE 02: KATA PENGANTAR & DAFTAR ISI INTERAKTIF */
-export const TOC_ITEMS = [
-  { bab: '00', title: 'Sampul Depan', page: 0, tag: 'Cover' },
-  { bab: '01', title: 'Profil Penulis, Pembimbing & VARK', page: 1, tag: 'Hal. 01–02' },
-  { bab: '1.1–1.3', title: 'Pengertian, Fisika & Cara Kerja Sistem Rem', page: 3, tag: 'Hal. 03–04' },
-  { bab: '1.4', title: 'Macam Sistem: Rem Cakram & Rem Tromol', page: 5, tag: 'Hal. 05–06' },
-  { bab: '1.5A', title: 'Brake Booster, Master Cylinder & Reservoir', page: 7, tag: 'Hal. 07–08' },
-  { bab: '1.5B', title: 'Komponen Umum Penyalur & Model 3D', page: 9, tag: 'Hal. 09–10' },
-  { bab: '1.5C', title: 'Anatomi Lengkap Rem Cakram & Rem Tromol', page: 11, tag: 'Hal. 11–12' },
-  { bab: '1.5D', title: 'Simulasi Konstruksi Rem Cakram (4 Rotor)', page: 13, tag: 'Hal. 13–14' },
-  { bab: '1.5E', title: 'Simulasi Konstruksi Rem Tromol (5 Tipe)', page: 15, tag: 'Hal. 15–16' },
-  { bab: '2.1–2.2', title: 'Konsep, 6 Tahap & Peta Troubleshooting', page: 17, tag: 'Hal. 17–18' },
-  { bab: 'KASUS 1', title: 'Rem Seret (Brake Drag)', page: 19, tag: 'Hal. 19–20' },
-  { bab: 'KASUS 2', title: 'Penurunan Daya Rem (Brake Fade)', page: 21, tag: 'Hal. 21–22' },
-  { bab: 'KASUS 3', title: 'Gangguan Hidraulik & Bleeding', page: 23, tag: 'Hal. 23–24' },
-  { bab: 'BAB III', title: 'Rangkuman, Game & Daftar Pustaka', page: 25, tag: 'Hal. 25–26' },
-] as const;
+/* PAGE 02: PETUNJUK PENGGUNAAN BUKU & PENDEKATAN VARK */
+export function GuideVarkRightPage() {
+  const studyTips = [
+    'Bacalah petunjuk penggunaan sebelum mulai mempelajari modul.',
+    'Pelajari materi secara berurutan dan pahami setiap penjelasan yang disajikan.',
+    'Perhatikan gambar, video, audio, dan media interaktif yang tersedia.',
+    'Catat informasi penting yang berkaitan dengan materi troubleshooting sistem pengereman.',
+    'Ikuti kegiatan pembelajaran dan kerjakan latihan soal yang tersedia.',
+    'Jika ada materi yang belum dipahami, pelajari kembali atau tanyakan kepada guru.',
+  ];
 
-export function TocRightPage({ onJump }: { onJump: (pageIndex: number) => void }) {
-  const toc = TOC_ITEMS.filter((item) => item.page >= 3);
+  const vark = [
+    { key: 'V', name: 'Visual', desc: 'Memahami materi melalui gambar dan ilustrasi komponen maupun model 3D.', grad: 'linear-gradient(135deg,#0d9488,#10b981)' },
+    { key: 'A', name: 'Aural', desc: 'Menyimak penjelasan materi melalui audio sub-bab atau video studi kasus.', grad: 'linear-gradient(135deg,#059669,#84cc16)' },
+    { key: 'R', name: 'Read / Write', desc: 'Membaca uraian materi, tabel analisis, dan mencatat informasi penting.', grad: 'linear-gradient(135deg,#10b981,#14b8a6)' },
+    { key: 'K', name: 'Kinesthetic', desc: 'Belajar melalui kegiatan praktik, simulasi 3D injak pedal, & uji komponen.', grad: 'linear-gradient(135deg,#65a30d,#10b981)' },
+  ];
 
   return (
-    <PageShell side="right" backdrop="toc" chapter="KATA PENGANTAR & DAFTAR ISI" folio="HAL. 02" footerLeft="KLIK SUB-BAB UNTUK LOMPAT CEPAT">
-      <div className="space-y-2">
-        <div className="rounded-xl p-2.5 sm:p-3 bg-emerald-50/80 border border-emerald-200/80">
-          <div className="font-heading text-[14.5px] font-extrabold text-emerald-950">Kata Pengantar</div>
-          <p className="text-xs sm:text-[12.5px] leading-snug text-emerald-900/85 mt-1">
-            Modul flipbook berbasis VARK ini disusun untuk membantu peserta didik memahami gejala kerusakan, mengenali komponen, serta menentukan pemeriksaan dan perbaikan sistem pengereman secara tepat.
+    <PageShell side="right" backdrop="toc" chapter="PENDAHULUAN · PETUNJUK & VARK" folio="HAL. 02" footerLeft="PANDUAN BELAJAR MODUL VARK">
+      <div className="space-y-3">
+        <div>
+          <span className="font-mono-tech inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold text-white bg-brand-gradient">
+            PETUNJUK PENGGUNAAN BUKU
+          </span>
+          <h2 className="mt-1.5 text-[22px] sm:text-[23px] font-extrabold text-emerald-950 leading-tight">
+            Petunjuk Belajar &amp; Pendekatan VARK
+          </h2>
+          <p className="text-[12.5px] sm:text-[13px] text-emerald-900/80 mt-0.5 leading-snug">
+            Agar lebih mudah memahami materi dalam modul ini, perhatikan beberapa petunjuk berikut.
           </p>
         </div>
 
-        <div {...noFlip}>
-          <div className="font-heading text-[14.5px] font-extrabold text-emerald-950 mb-1.5">Daftar Isi Interaktif</div>
-          <div className="space-y-1">
-            {toc.map((row) => (
-              <button
-                key={row.bab}
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  onJump(row.page);
-                }}
-                className="w-full text-left px-3 py-1 rounded-lg bg-white border border-emerald-100 hover:border-emerald-500 flex items-center justify-between gap-2 cursor-pointer transition-all"
-              >
-                <div className="flex items-center gap-2 min-w-0">
-                  <span className="font-mono-tech text-[11px] font-bold text-emerald-700 w-14 shrink-0">{row.bab}</span>
-                  <span className="font-heading text-[12.5px] sm:text-[13px] font-semibold text-emerald-950 truncate">{row.title}</span>
+        <div className="rounded-xl p-3 bg-white border border-emerald-200/90 space-y-1.5">
+          {studyTips.map((tip, i) => (
+            <div key={i} className="flex items-start gap-2 text-[12.5px] sm:text-[13px] leading-snug text-emerald-950/90">
+              <span className="font-mono-tech text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded px-1.5 py-0.5 shrink-0">
+                0{i + 1}
+              </span>
+              <span>{tip}</span>
+            </div>
+          ))}
+        </div>
+
+        <div className="space-y-2">
+          <div className="font-heading text-[14px] font-extrabold text-emerald-950">
+            Modul ini menggunakan pendekatan VARK yang terdiri dari:
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            {vark.map((item) => (
+              <div key={item.key} className="rounded-xl p-2.5 bg-emerald-50/60 border border-emerald-200/85 flex gap-2.5 items-start">
+                <span
+                  className="w-7 h-7 rounded-lg text-xs font-mono-tech font-extrabold text-white flex items-center justify-center shrink-0"
+                  style={{ background: item.grad }}
+                >
+                  {item.key}
+                </span>
+                <div>
+                  <div className="font-heading text-[14px] font-bold text-emerald-950">{item.name}</div>
+                  <div className="text-[11.5px] sm:text-[12px] leading-snug text-emerald-900/85 mt-0.5">{item.desc}</div>
                 </div>
-                <span className="font-mono-tech text-[11px] text-emerald-700 shrink-0">{row.tag} →</span>
-              </button>
+              </div>
             ))}
           </div>
+        </div>
+      </div>
+    </PageShell>
+  );
+}
+
+/* PAGE 03: KATA PENGANTAR (REAL LENGKAP DARI MODUL) */
+export function ForewordLeftPage() {
+  return (
+    <PageShell side="left" backdrop="theory" chapter="PENDAHULUAN · KATA PENGANTAR" folio="HAL. 03" footerLeft="MODUL TROUBLESHOOTING SISTEM PENGEREMAN">
+      <div className="min-h-full flex flex-col justify-between gap-3">
+        <div className="space-y-3">
+          <div>
+            <span className="font-mono-tech inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold text-white bg-brand-gradient">
+              KATA PENGANTAR
+            </span>
+            <h2 className="mt-1.5 text-[23px] sm:text-[25px] font-extrabold text-emerald-950 leading-tight">
+              Kata Pengantar
+            </h2>
+          </div>
+
+          <div className="rounded-xl p-4 sm:p-4.5 bg-white border border-emerald-200/90 space-y-3 text-[13px] sm:text-[13.5px] leading-relaxed text-emerald-950/90 shadow-2xs">
+            <p>
+              Puji syukur ke hadirat Tuhan Yang Maha Esa atas rahmat dan karunia-Nya sehingga modul flipbook interaktif berbasis VARK pada materi <em>Troubleshooting Sistem Pengereman</em> ini dapat diselesaikan.
+            </p>
+            <p>
+              Modul ini disusun sebagai bahan ajar untuk membantu peserta didik memahami materi troubleshooting sistem pengereman. Materi di dalamnya dilengkapi dengan gambar, video, audio, penjelasan tertulis, serta kegiatan praktik atau simulasi. Penyajian tersebut diharapkan dapat membantu peserta didik dalam memahami gejala kerusakan, mengetahui penyebabnya, serta menentukan langkah pemeriksaan dan perbaikan yang tepat.
+            </p>
+            <p>
+              Penulis berharap modul ini dapat membantu proses pembelajaran menjadi lebih menarik dan memudahkan peserta didik dalam mempelajari materi. Penulis menyadari bahwa modul ini masih memiliki kekurangan. Oleh karena itu, kritik dan saran sangat diharapkan untuk perbaikan modul ini ke depannya.
+            </p>
+            <p>
+              Semoga modul ini dapat memberikan manfaat bagi peserta didik maupun guru dalam kegiatan pembelajaran.
+            </p>
+          </div>
+        </div>
+
+        <div className="rounded-xl p-3 bg-emerald-50/85 border border-emerald-200 flex items-center justify-between gap-3">
+          <div>
+            <div className="font-mono-tech text-[10.5px] font-bold uppercase tracking-wider text-emerald-700">Penulis Modul</div>
+            <div className="font-heading text-[14.5px] font-extrabold text-emerald-950">Niken Deby Puspita</div>
+          </div>
+          <span className="font-mono-tech text-[11px] font-semibold text-emerald-800">
+            NIM 2305050006 · UNNES
+          </span>
+        </div>
+      </div>
+    </PageShell>
+  );
+}
+
+/* PAGE 04: DAFTAR ISI INTERAKTIF TERPISAH */
+export const TOC_ITEMS = [
+  { bab: '00', title: 'Sampul Depan', page: 0, tag: 'Cover' },
+  { bab: '01', title: 'Profil Penulis & Dosen Pembimbing', page: 1, tag: 'Hal. 01' },
+  { bab: '02', title: 'Petunjuk Penggunaan & Pendekatan VARK', page: 2, tag: 'Hal. 02' },
+  { bab: '03', title: 'Kata Pengantar', page: 3, tag: 'Hal. 03' },
+  { bab: '04', title: 'Daftar Isi', page: 4, tag: 'Hal. 04' },
+  { bab: '1.1–1.3', title: 'Pengertian, Fisika & Cara Kerja Sistem Rem', page: 5, tag: 'Hal. 05–06' },
+  { bab: '1.4', title: 'Macam Sistem: Rem Cakram & Rem Tromol', page: 7, tag: 'Hal. 07–08' },
+  { bab: '1.5A', title: 'Brake Booster, Master Cylinder & Reservoir', page: 9, tag: 'Hal. 09–10' },
+  { bab: '1.5B', title: 'Komponen Umum Penyalur & Model 3D', page: 11, tag: 'Hal. 11–12' },
+  { bab: '1.5C', title: 'Anatomi Lengkap Rem Cakram & Rem Tromol', page: 13, tag: 'Hal. 13–14' },
+  { bab: '1.5D', title: 'Simulasi Konstruksi Rem Cakram (4 Rotor)', page: 15, tag: 'Hal. 15–16' },
+  { bab: '1.5E', title: 'Simulasi Konstruksi Rem Tromol (5 Tipe)', page: 17, tag: 'Hal. 17–18' },
+  { bab: '2.1–2.2', title: 'Konsep, 6 Tahap & Peta Troubleshooting', page: 19, tag: 'Hal. 19–20' },
+  { bab: 'KASUS 1', title: 'Rem Seret (Brake Drag)', page: 21, tag: 'Hal. 21–22' },
+  { bab: 'KASUS 2', title: 'Penurunan Daya Rem (Brake Fade)', page: 23, tag: 'Hal. 23–24' },
+  { bab: 'KASUS 3', title: 'Gangguan Hidraulik & Bleeding', page: 25, tag: 'Hal. 25–26' },
+  { bab: 'BAB III', title: 'Rangkuman Penutup & Daftar Pustaka', page: 27, tag: 'Hal. 27–28' },
+] as const;
+
+export function TocRightPage({ onJump }: { onJump: (pageIndex: number) => void }) {
+  const toc = TOC_ITEMS.filter((item) => item.page >= 1 && item.page !== 4);
+
+  return (
+    <PageShell side="right" backdrop="toc" chapter="DAFTAR ISI MODUL" folio="HAL. 04" footerLeft="KLIK SUB-BAB UNTUK LOMPAT CEPAT">
+      <div className="space-y-2.5">
+        <div>
+          <span className="font-mono-tech inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold text-white bg-brand-gradient">
+            NAVIGASI MODUL
+          </span>
+          <h2 className="mt-1 text-[22px] sm:text-[23px] font-extrabold text-emerald-950 leading-tight">
+            Daftar Isi
+          </h2>
+          <p className="text-xs sm:text-[12.5px] text-emerald-900/80 leading-snug">
+            Pilih bagian materi, simulasi 3D, atau studi kasus untuk menuju halaman terkait secara langsung.
+          </p>
+        </div>
+
+        <div className="space-y-1" {...noFlip}>
+          {toc.map((row) => (
+            <button
+              key={row.bab}
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                onJump(row.page);
+              }}
+              className="w-full text-left px-3 py-1 rounded-lg bg-white border border-emerald-100 hover:border-emerald-500 flex items-center justify-between gap-2 cursor-pointer transition-all"
+            >
+              <div className="flex items-center gap-2 min-w-0">
+                <span className="font-mono-tech text-[11px] font-bold text-emerald-700 w-14 shrink-0">{row.bab}</span>
+                <span className="font-heading text-[12.5px] sm:text-[13px] font-semibold text-emerald-950 truncate">{row.title}</span>
+              </div>
+              <span className="font-mono-tech text-[11px] text-emerald-700 shrink-0">{row.tag} →</span>
+            </button>
+          ))}
         </div>
       </div>
     </PageShell>
@@ -367,7 +459,7 @@ export function TocRightPage({ onJump }: { onJump: (pageIndex: number) => void }
 /* PAGE 03: BAB I (1.1 PENGERTIAN & 1.2 PRINSIP KERJA FISIKA) */
 export function TheoryConceptsLeftPage() {
   return (
-    <PageShell side="left" backdrop="theory" chapter="BAB I · KONSEP DASAR" folio="HAL. 03" footerLeft="DEFINISI & PRINSIP ENERGI PENGEREMAN">
+    <PageShell side="left" backdrop="theory" chapter="BAB I · KONSEP DASAR" folio="HAL. 05" footerLeft="DEFINISI & PRINSIP ENERGI PENGEREMAN">
       <div className="min-h-full flex flex-col justify-between gap-2.5">
         <div className="space-y-2.5">
           <div>
@@ -431,7 +523,7 @@ export function HydraulicFlowRightPage() {
   ];
 
   return (
-    <PageShell side="right" backdrop="booster" chapter="BAB I · ALUR KERJA HIDRAULIK" folio="HAL. 04" footerLeft="PEDAL → MASTER → PIPA → RODA">
+    <PageShell side="right" backdrop="booster" chapter="BAB I · ALUR KERJA HIDRAULIK" folio="HAL. 06" footerLeft="PEDAL → MASTER → PIPA → RODA">
       <div className="min-h-full flex flex-col justify-between gap-2.5">
         <div className="space-y-2.5">
           <div>
@@ -478,7 +570,7 @@ export function HydraulicFlowRightPage() {
 /* PAGE 05: 1.4A MACAM SISTEM REM — REM CAKRAM (DISC BRAKE) */
 export function DiscConceptLeftPage() {
   return (
-    <PageShell side="left" backdrop="theory" chapter="BAB I · MACAM SISTEM REM" folio="HAL. 05" footerLeft="DISC BRAKE · PIRINGAN & KALIPER">
+    <PageShell side="left" backdrop="theory" chapter="BAB I · MACAM SISTEM REM" folio="HAL. 07" footerLeft="DISC BRAKE · PIRINGAN & KALIPER">
       <div className="min-h-full flex flex-col justify-between gap-2.5">
         <div className="space-y-2.5">
           <div>
@@ -549,7 +641,7 @@ export function DiscConceptLeftPage() {
 /* PAGE 06: 1.4B MACAM SISTEM REM — REM TROMOL (DRUM BRAKE) */
 export function DrumConceptRightPage() {
   return (
-    <PageShell side="right" backdrop="booster" chapter="BAB I · MACAM SISTEM REM" folio="HAL. 06" footerLeft="DRUM BRAKE · 5 KONSTRUKSI SEPATU">
+    <PageShell side="right" backdrop="booster" chapter="BAB I · MACAM SISTEM REM" folio="HAL. 08" footerLeft="DRUM BRAKE · 5 KONSTRUKSI SEPATU">
       <div className="min-h-full flex flex-col justify-between gap-2.5">
         <div className="space-y-2.5">
           <div>
@@ -621,7 +713,7 @@ export function BoosterDetailLeftPage() {
   ];
 
   return (
-    <PageShell side="left" backdrop="rig-left" chapter="BAB I · KOMPONEN PENGGERAK" folio="HAL. 07" footerLeft="BRAKE BOOSTER · PENGUATAN VAKUM">
+    <PageShell side="left" backdrop="rig-left" chapter="BAB I · KOMPONEN PENGGERAK" folio="HAL. 09" footerLeft="BRAKE BOOSTER · PENGUATAN VAKUM">
       <div className="min-h-full flex flex-col justify-between gap-2.5">
         <div className="space-y-2.5">
           <div>
@@ -668,7 +760,7 @@ export function BoosterDetailLeftPage() {
 /* PAGE 08: 1.5B MASTER CYLINDER & RESERVOIR DETAIL */
 export function MasterCylinderRightPage() {
   return (
-    <PageShell side="right" backdrop="booster" chapter="BAB I · KOMPONEN PENGGERAK" folio="HAL. 08" footerLeft="MASTER CYLINDER · SINGLE VS TANDEM">
+    <PageShell side="right" backdrop="booster" chapter="BAB I · KOMPONEN PENGGERAK" folio="HAL. 10" footerLeft="MASTER CYLINDER · SINGLE VS TANDEM">
       <div className="min-h-full flex flex-col justify-between gap-2.5">
         <div className="space-y-2.5">
           <div>
@@ -756,7 +848,7 @@ function PartDetailCard({ rigKind, partId }: { rigKind: RigKind; partId: string 
 /* PAGE 09-10: SPREAD SISTEM UMUM & SALURAN HIDRAULIK */
 export function GeneralRigLeftPage({ selectedPart }: { selectedPart: string }) {
   return (
-    <PageShell side="left" backdrop="rig-left" chapter="BAB I · SISTEM UMUM" folio="HAL. 09" footerLeft="6 KOMPONEN UTAMA HIDRAULIK">
+    <PageShell side="left" backdrop="rig-left" chapter="BAB I · SISTEM UMUM" folio="HAL. 11" footerLeft="6 KOMPONEN UTAMA HIDRAULIK">
       <div className="space-y-2.5">
         <div>
           <span className="font-mono-tech inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold text-white bg-brand-gradient">
@@ -787,7 +879,7 @@ export function GeneralRigLeftPage({ selectedPart }: { selectedPart: string }) {
 /* PAGE 11: 1.5D ANATOMI LENGKAP REM CAKRAM */
 export function DiscAnatomyLeftPage() {
   return (
-    <PageShell side="left" backdrop="theory" chapter="BAB I · KOMPONEN REM CAKRAM" folio="HAL. 11" footerLeft="7 KOMPONEN KHUSUS DISC BRAKE">
+    <PageShell side="left" backdrop="theory" chapter="BAB I · KOMPONEN REM CAKRAM" folio="HAL. 13" footerLeft="7 KOMPONEN KHUSUS DISC BRAKE">
       <div className="min-h-full flex flex-col justify-between gap-2">
         <div className="space-y-2">
           <div>
@@ -842,7 +934,7 @@ export function DiscAnatomyLeftPage() {
 /* PAGE 12: 1.5E ANATOMI LENGKAP REM TROMOL */
 export function DrumAnatomyRightPage() {
   return (
-    <PageShell side="right" backdrop="booster" chapter="BAB I · KOMPONEN REM TROMOL" folio="HAL. 12" footerLeft="8 KOMPONEN KHUSUS DRUM BRAKE">
+    <PageShell side="right" backdrop="booster" chapter="BAB I · KOMPONEN REM TROMOL" folio="HAL. 14" footerLeft="8 KOMPONEN KHUSUS DRUM BRAKE">
       <div className="min-h-full flex flex-col justify-between gap-2">
         <div className="space-y-2">
           <div>
@@ -909,7 +1001,7 @@ export function DiscRigLeftPage({
   setCaliperVariant: (v: CaliperVariant) => void;
 }) {
   return (
-    <PageShell side="left" backdrop="rig-left" chapter="BAB I · SIMULASI REM CAKRAM" folio="HAL. 13" footerLeft="DISC BRAKE & 4 JENIS PIRINGAN">
+    <PageShell side="left" backdrop="rig-left" chapter="BAB I · SIMULASI REM CAKRAM" folio="HAL. 15" footerLeft="DISC BRAKE & 4 JENIS PIRINGAN">
       <div className="min-h-full flex flex-col justify-between gap-2.5">
         <div className="space-y-2.5">
           <div className="flex items-center justify-between gap-2">
@@ -995,7 +1087,7 @@ export function DrumRigLeftPage({
   setDrumVariant: (v: DrumTypeVariant) => void;
 }) {
   return (
-    <PageShell side="left" backdrop="rig-left" chapter="BAB I · SIMULASI REM TROMOL" folio="HAL. 15" footerLeft="DRUM BRAKE & 5 KONSTRUKSI">
+    <PageShell side="left" backdrop="rig-left" chapter="BAB I · SIMULASI REM TROMOL" folio="HAL. 17" footerLeft="DRUM BRAKE & 5 KONSTRUKSI">
       <div className="min-h-full flex flex-col justify-between gap-2.5">
         <div className="space-y-2.5">
           <div className="flex items-center justify-between gap-2">
@@ -1096,7 +1188,7 @@ export function TroubleshootingIntroLeftPage() {
   ];
 
   return (
-    <PageShell side="left" backdrop="troubleshoot-left" chapter="BAB II · KONSEP TROUBLESHOOTING" folio="HAL. 17" footerLeft="2.1 PENGERTIAN & 2.2 TAHAPAN">
+    <PageShell side="left" backdrop="troubleshoot-left" chapter="BAB II · KONSEP TROUBLESHOOTING" folio="HAL. 19" footerLeft="2.1 PENGERTIAN & 2.2 TAHAPAN">
       <div className="min-h-full flex flex-col justify-between gap-2.5">
         <div className="space-y-2.5">
           <div>
@@ -1141,30 +1233,30 @@ export function TroubleshootingIntroLeftPage() {
 export function TroubleshootingMapRightPage({ onJump }: { onJump: (pageIndex: number) => void }) {
   const cases = [
     {
-      code: 'KASUS 01 · HAL. 19–20',
+      code: 'KASUS 01 · HAL. 21–22',
       title: 'Rem Seret (Brake Drag)',
       symptom: 'Roda berat diputar setelah pedal dilepas; mobil terasa tertahan.',
       keyCheck: 'Cek putar roda bebas, retraksi piston kaliper, seal, & kelancaran guide pin.',
-      page: 19,
-    },
-    {
-      code: 'KASUS 02 · HAL. 21–22',
-      title: 'Penurunan Daya (Brake Fade)',
-      symptom: 'Rem melemah setelah dipakai berulang; pulih lagi saat komponen dingin.',
-      keyCheck: 'Ukur temperatur pakai infrared thermometer & periksa kelayakan kampas/cakram.',
       page: 21,
     },
     {
-      code: 'KASUS 03 · HAL. 23–24',
+      code: 'KASUS 02 · HAL. 23–24',
+      title: 'Penurunan Daya (Brake Fade)',
+      symptom: 'Rem melemah setelah dipakai berulang; pulih lagi saat komponen dingin.',
+      keyCheck: 'Ukur temperatur pakai infrared thermometer & periksa kelayakan kampas/cakram.',
+      page: 23,
+    },
+    {
+      code: 'KASUS 03 · HAL. 25–26',
       title: 'Gangguan Hidraulik / Kurang Pakem',
       symptom: 'Pedal terasa lunak (spongy) atau terlalu dalam; jarak henti memanjang.',
       keyCheck: 'Cek level reservoir, rembesan pipa/selang, udara saluran (bleeding), & kampas.',
-      page: 23,
+      page: 25,
     },
   ];
 
   return (
-    <PageShell side="right" backdrop="troubleshoot-right" chapter="BAB II · RUANG LINGKUP KASUS" folio="HAL. 18" footerLeft="PETA FOKUS 3 GANGGUAN UTAMA">
+    <PageShell side="right" backdrop="troubleshoot-right" chapter="BAB II · RUANG LINGKUP KASUS" folio="HAL. 20" footerLeft="PETA FOKUS 3 GANGGUAN UTAMA">
       <div className="space-y-3" {...noFlip}>
         <div>
           <span className="font-mono-tech inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold text-white bg-brand-gradient">
@@ -1209,13 +1301,11 @@ export function TroubleshootingMapRightPage({ onJump }: { onJump: (pageIndex: nu
   );
 }
 
-/* CASE SPREADS (PAGES 19-24): BRAKE DRAG, BRAKE FADE, GANGGUAN HIDRAULIK */
+/* CASE SPREADS (PAGES 21-26): BRAKE DRAG, BRAKE FADE, GANGGUAN HIDRAULIK */
 export function CaseLeftPage({
   folio,
   caseBadge,
   title,
-  audioTitle,
-  audioScript,
   symptoms,
   causes,
   checks,
@@ -1226,8 +1316,6 @@ export function CaseLeftPage({
   folio: string;
   caseBadge: string;
   title: string;
-  audioTitle: string;
-  audioScript: string;
   symptoms: string[];
   causes: string[];
   checks: string[];
@@ -1237,71 +1325,67 @@ export function CaseLeftPage({
 }) {
   return (
     <PageShell side="left" backdrop="troubleshoot-left" chapter="BAB II · STUDI KASUS" folio={folio} footerLeft="GEJALA · PEMERIKSAAN · ANALISIS · PERBAIKAN">
-      <div className="min-h-full flex flex-col justify-between gap-1.5">
-        <div className="space-y-1.5">
-          <div>
-            <span className="font-mono-tech inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold text-white bg-brand-gradient">
-              {caseBadge}
-            </span>
-            <h2 className="mt-0.5 text-[20px] sm:text-[21px] font-extrabold text-emerald-950 leading-tight">{title}</h2>
-          </div>
+      <div className="space-y-1.5">
+        <div>
+          <span className="font-mono-tech inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold text-white bg-brand-gradient">
+            {caseBadge}
+          </span>
+          <h2 className="mt-0.5 text-[20px] sm:text-[21px] font-extrabold text-emerald-950 leading-tight">{title}</h2>
+        </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11.5px] sm:text-xs leading-snug">
-            <div className="rounded-xl p-2 bg-white border border-emerald-200">
-              <div className="font-heading text-[12.5px] font-extrabold text-emerald-800">Gejala Utama</div>
-              <ul className="mt-0.5 space-y-0.5 text-emerald-950/85">
-                {symptoms.map((s, i) => (
-                  <li key={i}>• {s}</li>
-                ))}
-              </ul>
-            </div>
-            <div className="rounded-xl p-2 bg-white border border-emerald-200">
-              <div className="font-heading text-[12.5px] font-extrabold text-orange-700">Kemungkinan Penyebab</div>
-              <ul className="mt-0.5 space-y-0.5 text-emerald-950/85">
-                {causes.map((c, i) => (
-                  <li key={i}>• {c}</li>
-                ))}
-              </ul>
-            </div>
-          </div>
-
-          <div className="rounded-xl p-2 bg-emerald-50/80 border border-emerald-200">
-            <div className="font-heading text-[11.5px] font-extrabold text-emerald-900 uppercase mb-0.5">Langkah Pemeriksaan Komponen</div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-2.5 gap-y-0.5 text-[11px] sm:text-[11.5px] text-emerald-950/90 leading-snug">
-              {checks.map((ck, idx) => (
-                <div key={idx}>
-                  <span className="font-mono-tech font-bold text-emerald-700">{idx + 1}.</span> {ck}
-                </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11.5px] sm:text-xs leading-snug">
+          <div className="rounded-xl p-2 bg-white border border-emerald-200">
+            <div className="font-heading text-[12.5px] font-extrabold text-emerald-800">Gejala Utama</div>
+            <ul className="mt-0.5 space-y-0.5 text-emerald-950/85">
+              {symptoms.map((s, i) => (
+                <li key={i}>• {s}</li>
               ))}
-            </div>
+            </ul>
           </div>
-
-          <div className="rounded-xl overflow-hidden border border-emerald-200 bg-white">
-            <table className="w-full text-left text-[11px] sm:text-[11.5px] leading-tight border-collapse">
-              <thead>
-                <tr className="bg-emerald-600 text-white">
-                  <th className="px-2 py-1 font-bold w-5/12">Hasil Pemeriksaan</th>
-                  <th className="px-2 py-1 font-bold">Analisis Teknis</th>
-                </tr>
-              </thead>
-              <tbody>
-                {analysisRows.map(([check, res], idx) => (
-                  <tr key={idx} className="border-t border-emerald-100">
-                    <td className="px-2 py-1 font-semibold text-emerald-950 align-top">{check}</td>
-                    <td className="px-2 py-1 text-emerald-900/85 align-top">{res}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-
-          <div className="rounded-xl p-2 bg-emerald-50/90 border border-emerald-300 text-[11.5px] sm:text-xs leading-snug space-y-0.5">
-            <div><strong className="font-heading text-emerald-900">Diagnosis:</strong> {diagnosis}</div>
-            <div><strong className="font-heading text-teal-800">Perbaikan:</strong> {fix}</div>
+          <div className="rounded-xl p-2 bg-white border border-emerald-200">
+            <div className="font-heading text-[12.5px] font-extrabold text-orange-700">Kemungkinan Penyebab</div>
+            <ul className="mt-0.5 space-y-0.5 text-emerald-950/85">
+              {causes.map((c, i) => (
+                <li key={i}>• {c}</li>
+              ))}
+            </ul>
           </div>
         </div>
 
-        <AudioPill title={audioTitle} script={audioScript} />
+        <div className="rounded-xl p-2 bg-emerald-50/80 border border-emerald-200">
+          <div className="font-heading text-[11.5px] font-extrabold text-emerald-900 uppercase mb-0.5">Langkah Pemeriksaan Komponen</div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-2.5 gap-y-0.5 text-[11px] sm:text-[11.5px] text-emerald-950/90 leading-snug">
+            {checks.map((ck, idx) => (
+              <div key={idx}>
+                <span className="font-mono-tech font-bold text-emerald-700">{idx + 1}.</span> {ck}
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="rounded-xl overflow-hidden border border-emerald-200 bg-white">
+          <table className="w-full text-left text-[11px] sm:text-[11.5px] leading-tight border-collapse">
+            <thead>
+              <tr className="bg-emerald-600 text-white">
+                <th className="px-2 py-1 font-bold w-5/12">Hasil Pemeriksaan</th>
+                <th className="px-2 py-1 font-bold">Analisis Teknis</th>
+              </tr>
+            </thead>
+            <tbody>
+              {analysisRows.map(([check, res], idx) => (
+                <tr key={idx} className="border-t border-emerald-100">
+                  <td className="px-2 py-1 font-semibold text-emerald-950 align-top">{check}</td>
+                  <td className="px-2 py-1 text-emerald-900/85 align-top">{res}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <div className="rounded-xl p-2 bg-emerald-50/90 border border-emerald-300 text-[11.5px] sm:text-xs leading-snug space-y-0.5">
+          <div><strong className="font-heading text-emerald-900">Diagnosis:</strong> {diagnosis}</div>
+          <div><strong className="font-heading text-teal-800">Perbaikan:</strong> {fix}</div>
+        </div>
       </div>
     </PageShell>
   );
@@ -1341,67 +1425,78 @@ export function CaseRightPage({
   );
 }
 
-/* PAGE 25: RANGKUMAN & ZONA INTERACTIVE GAME */
+/* PAGE 27: RANGKUMAN PENUTUP MODUL */
 export function SummaryGameLeftPage() {
   return (
-    <PageShell side="left" backdrop="summary" chapter="BAB III · PENUTUP" folio="HAL. 25" footerLeft="RANGKUMAN & PERSIAPAN GAME">
+    <PageShell side="left" backdrop="summary" chapter="BAB III · PENUTUP" folio="HAL. 27" footerLeft="RANGKUMAN MATERI SISTEM PENGEREMAN">
       <div className="space-y-3">
         <div>
           <span className="font-mono-tech inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold text-white bg-brand-gradient">
             3.1 · RANGKUMAN MODUL
           </span>
-          <h2 className="mt-1.5 text-[22px] sm:text-[24px] font-extrabold text-emerald-950 leading-tight">Intisari Troubleshooting Pengereman</h2>
+          <h2 className="mt-1.5 text-[22px] sm:text-[24px] font-extrabold text-emerald-950 leading-tight">
+            Rangkuman Troubleshooting Pengereman
+          </h2>
         </div>
 
-        <div className="rounded-xl p-3.5 sm:p-4 bg-white border border-emerald-200 text-[13.5px] sm:text-[14.5px] leading-relaxed space-y-2.5 text-emerald-950/90">
+        <div className="rounded-xl p-3.5 sm:p-4 bg-white border border-emerald-200 text-[13px] sm:text-[13.5px] leading-relaxed space-y-2.5 text-emerald-950/90">
           <p>
-            <strong className="font-heading">1. Prinsip Kerja:</strong> Sistem rem cakram (<em>disc brake</em>) dan rem tromol (<em>drum brake</em>) mengubah energi kinetik kendaraan menjadi energi panas melalui gaya gesek yang digerakkan tekanan hidraulik master cylinder dengan bantuan brake booster.
+            <strong className="font-heading text-emerald-900">1. Prinsip Kerja Sistem Rem:</strong> Sistem pengereman berfungsi memperlambat dan menghentikan kendaraan dengan aman dengan mengubah energi gerak menjadi energi panas melalui gaya gesek pada <strong>rem cakram</strong> (kampas menjepit cakram lewat kerja kaliper) dan <strong>rem tromol</strong> (sepatu rem menekan dinding dalam tromol). Keduanya bekerja memanfaatkan tekanan hidraulik dari <em>master cylinder</em> yang diteruskan menuju komponen rem roda.
           </p>
           <p>
-            <strong className="font-heading">2. Alur Diagnosis Sistematis:</strong> Mulai dari identifikasi gejala, tentukan kemungkinan penyebab, lakukan pemeriksaan bertahap pada komponen, analisis hasil temuan, tetapkan diagnosis, lalu perbaiki dan uji ulang.
-          </p>
-          <p>
-            <strong className="font-heading">3. Tiga Fokus Gangguan:</strong> <em>Brake Drag</em> (piston/guide pin macet), <em>Brake Fade</em> (panas berlebih menurunkan koefisien gesek), dan <em>Gangguan Hidraulik</em> (udara terjebak, kebocoran saluran, atau keausan kampas).
+            <strong className="font-heading text-emerald-900">2. Alur Diagnosis Sistematis:</strong> Troubleshooting merupakan proses mencari akar gangguan berdasarkan gejala dan hasil pemeriksaan secara bertahap: identifikasi gejala, menentukan kemungkinan penyebab, pemeriksaan komponen, analisis hasil pemeriksaan, penentuan diagnosis, serta tindakan perbaikan dan uji ulang.
           </p>
         </div>
 
-        {/* Dedicated Slot for Upcoming Interactive Game */}
-        <div
-          className="rounded-2xl p-4 border-2 border-dashed"
-          style={{
-            borderColor: '#10b981',
-            background: 'linear-gradient(135deg, #ecfdf5 0%, #f7fee7 100%)',
-          }}
-        >
-          <div className="flex items-center justify-between">
-            <span className="font-mono-tech px-2.5 py-0.5 rounded-full text-[11px] font-bold text-white bg-brand-gradient">
-              TAHAP BERIKUTNYA · GAME VARK
-            </span>
-            <span className="font-mono-tech text-xs font-bold text-emerald-700">COMING NEXT</span>
+        <div className="rounded-xl p-3 sm:p-3.5 bg-emerald-50/85 border border-emerald-200 space-y-2">
+          <div className="font-heading text-[13.5px] font-extrabold text-emerald-950">
+            Ringkasan 3 Fokus Gangguan Sistem Pengereman
           </div>
-          <h3 className="mt-2 text-[18.5px] sm:text-[19.5px] font-extrabold text-emerald-950">
-            Zona Latihan: Interactive Diagnostic Game
-          </h3>
-          <p className="mt-1 text-[13.5px] sm:text-[14px] leading-relaxed text-emerald-900/85">
-            Latihan 3 studi kasus <em>Baca dan Analisis</em> dari modul (<em>Brake Drag</em>, <em>Brake Fade</em>, dan <em>Gangguan Hidraulik</em>) disiapkan terpisah menjadi mini-game bengkel interaktif dengan skor dan skenario nyata.
-          </p>
+          <div className="space-y-1.5 text-[12px] sm:text-[12.5px] leading-snug text-emerald-950/90">
+            <div className="rounded-lg bg-white p-2 border border-emerald-100">
+              <strong className="font-heading text-emerald-800">• Kasus 1 (Brake Drag / Rem Seret):</strong> Kampas tetap menyentuh cakram akibat piston gagal <em>retract</em>, seal terhambat, atau <em>guide pin</em> macet. Penanganan: bersihkan/ganti seal aus &amp; lumasi <em>guide pin</em>.
+            </div>
+            <div className="rounded-lg bg-white p-2 border border-emerald-100">
+              <strong className="font-heading text-orange-700">• Kasus 2 (Brake Fade):</strong> Daya rem turun setelah pengereman berulang akibat temperatur berlebih menurunkan koefisien gesek kampas. Penanganan: dinginkan rem &amp; periksa kelayakan kampas/cakram.
+            </div>
+            <div className="rounded-lg bg-white p-2 border border-emerald-100">
+              <strong className="font-heading text-teal-800">• Kasus 3 (Gangguan Hidraulik / Kurang Pakem):</strong> Pedal terasa lunak/dalam atau jarak henti memanjang akibat udara di saluran, kebocoran, atau kampas aus. Penanganan: perbaiki bocor, ganti komponen aus, dan lakukan <em>bleeding</em>.
+            </div>
+          </div>
         </div>
       </div>
     </PageShell>
   );
 }
 
-/* PAGE 26: DAFTAR PUSTAKA */
+/* PAGE 28: DAFTAR PUSTAKA (LINK DOI AKTIF) */
 export function BibliographyRightPage() {
   return (
-    <PageShell side="right" backdrop="bibliography" chapter="REFERENSI ILMIAH" folio="HAL. 26" footerLeft="DAFTAR PUSTAKA MODUL">
-      <div className="space-y-3">
-        <h2 className="text-[22px] sm:text-[24px] font-extrabold text-emerald-950 leading-tight">Daftar Pustaka</h2>
-        <div className="space-y-2.5">
+    <PageShell side="right" backdrop="bibliography" chapter="REFERENSI ILMIAH" folio="HAL. 28" footerLeft="DAFTAR PUSTAKA MODUL">
+      <div className="space-y-2.5">
+        <div>
+          <h2 className="text-[22px] sm:text-[24px] font-extrabold text-emerald-950 leading-tight">Daftar Pustaka</h2>
+          <p className="text-[12px] text-emerald-900/75 mt-0.5 leading-snug">
+            Klik tautan DOI / jurnal pada setiap rujukan untuk membuka sumber referensi resmi.
+          </p>
+        </div>
+
+        <div className="space-y-2" {...noFlip}>
           {BIBLIOGRAPHY.map((ref, idx) => (
-            <div key={idx} className="rounded-lg p-3 sm:p-3.5 bg-white border border-emerald-100 text-[13px] sm:text-[14px] leading-relaxed text-emerald-950/90 flex gap-2.5">
+            <div key={idx} className="rounded-lg p-2.5 sm:p-3 bg-white border border-emerald-100 text-[12px] sm:text-[12.5px] leading-snug text-emerald-950/90 flex gap-2.5">
               <span className="font-mono-tech font-bold text-emerald-600 shrink-0">0{idx + 1}.</span>
-              <span>{ref}</span>
+              <div className="space-y-1 min-w-0">
+                <div>{ref.text}</div>
+                <a
+                  href={ref.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={(e) => e.stopPropagation()}
+                  className="font-mono-tech inline-flex items-center gap-1 px-2 py-0.5 rounded bg-emerald-50 border border-emerald-200 text-[11px] font-semibold text-emerald-700 hover:bg-emerald-600 hover:text-white hover:border-emerald-600 transition-colors"
+                >
+                  <span>↗ {ref.linkLabel}</span>
+                </a>
+              </div>
             </div>
           ))}
         </div>
@@ -1410,48 +1505,13 @@ export function BibliographyRightPage() {
   );
 }
 
-/* PAGE 27: SAMPUL BELAKANG */
-export function BackCoverPage({ onJump }: { onJump: (pageIndex: number) => void }) {
+/* PAGE 29: SAMPUL BELAKANG (KOSONG BERSIH) */
+export function BackCoverPage() {
   return (
     <div className="flip-page-item book-cover-front" data-density="hard">
       <BookPlane>
+        <div className="book-cover-edges" aria-hidden="true" />
         <PageBackdrop variant="cover-back" />
-        <div className="cover-padding relative z-10 h-full w-full flex flex-col justify-between p-8 sm:p-11 pl-10 sm:pl-12">
-          <div className="flex items-center justify-between text-[11px] font-mono-tech font-semibold tracking-widest uppercase text-emerald-700">
-            <span>SELESAI · MODUL VARK</span>
-            <span>HAL. 27 / 27</span>
-          </div>
-
-          <div className="my-auto max-w-[38ch]">
-            <span className="font-mono-tech inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold text-white bg-brand-gradient">
-              TEKNIK OTOMOTIF SMK
-            </span>
-            <h2 className="mt-3 text-[26px] sm:text-[33px] font-extrabold text-emerald-950 leading-tight">
-              Siap Lanjut ke Tahap Game Interaktif &amp; Pemasangan Media Asli
-            </h2>
-            <p className="mt-2.5 text-[13.5px] sm:text-[15px] text-emerald-900/75 leading-relaxed">
-              Seluruh alur materi BAB I–III yang mendalam dan terpartisi rapi, seluruh 35 gambar komponen &amp; diagram asli, serta 6 anatomi 3D sudah tersusun utuh.
-            </p>
-            <div className="mt-5" {...noFlip}>
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  onJump(0);
-                }}
-                className="font-heading px-4.5 py-2.5 rounded-lg text-[13px] font-bold text-white cursor-pointer shadow-sm"
-                style={{ background: 'linear-gradient(135deg, #0d9488, #10b981, #84cc16)' }}
-              >
-                ↺ Tutup Buku ke Sampul Depan
-              </button>
-            </div>
-          </div>
-
-          <div className="pt-3 border-t border-emerald-500/20 flex items-center justify-between text-[11px] font-mono-tech text-emerald-800/70">
-            <span>NIKEN DEBY PUSPITA · UNNES</span>
-            <span>2026</span>
-          </div>
-        </div>
       </BookPlane>
     </div>
   );

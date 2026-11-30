@@ -436,13 +436,47 @@ export const TROUBLESHOOTING_STEPS = [
   'Lakukan Perbaikan & Uji Ulang',
 ];
 
-export const BIBLIOGRAPHY: string[] = [
-  'Basid, A., Wisaksono, A., Falah, A. H., & Sulistiyowati, I. (2026). Perancangan sistem pengereman dengan teknologi medan elektromagnetik pada kendaraan. Rang Teknik Journal, 9(1), 80–88.',
-  'Hafid, D. (2016). Gaya tekan pad rem terhadap disk rotor pada kendaraan mini buggy. Jurnal Konversi Energi dan Manufaktur UNJ, 3(1), 29–34.',
-  'Nurhamidah, Antika, N., Destina, & Nuraini. (2025). Kajian efisiensi energi pada sistem rem sepeda motor dengan konsep hukum kekekalan energi. Jurnal Pendidikan Fisika, 9(2), 433–444.',
-  'Prameswari, D., & Yohanes. (2019). Analisa sistem pengereman pada mobil multiguna pedesaan. Jurnal Teknik ITS, 8(1), 67–73.',
-  'Pratama, Y. H., & Firmansyah. (2023). Sistem Pakar Diagnosa dan Troubleshooting Kerusakan Website Menggunakan Metode Dempster-Shafer. Jurnal Bumigora Information Technology, 5(1), 31–42.',
-  'Saputra, A. (2024). Metode AHP dan TOPSIS Diagnosa Kerusakan Sistem Pengereman Mobil Toyota Cempaka Padang Berbasis WEB. JSIT, 3(1), 16–19.',
-  'Wibowo, E. A., Widyastuti, Hidayah, M. N. W., & Betanursanti, I. (2023). Desain dan analisa perhitungan rem cakram pada mobil SUV. Journal of Mechanical Engineering and Science, 4(1), 20–23.',
+export interface BibliographyEntry {
+  text: string;
+  url: string;
+  linkLabel: string;
+}
+
+export const BIBLIOGRAPHY: BibliographyEntry[] = [
+  {
+    text: 'Basid, A., Wisaksono, A., Falah, A. H., & Sulistiyowati, I. (2026). Perancangan sistem pengereman dengan teknologi medan elektromagnetik pada kendaraan. Rang Teknik Journal, 9(1), 80–88.',
+    url: 'https://jurnal.umsb.ac.id/index.php/RANGTEKNIKJOURNAL/article/view/6439/4851',
+    linkLabel: 'jurnal.umsb.ac.id/.../6439',
+  },
+  {
+    text: 'Hafid, D. (2016). Gaya tekan pad rem terhadap disk rotor pada kendaraan mini buggy. Jurnal Konversi Energi dan Manufaktur UNJ, 3(1), 29–34.',
+    url: 'https://doi.org/10.21009/JKEM.3.1.5',
+    linkLabel: 'doi.org/10.21009/JKEM.3.1.5',
+  },
+  {
+    text: 'Nurhamidah, Antika, N., Destina, & Nuraini. (2025). Kajian efisiensi energi pada sistem rem sepeda motor dengan konsep hukum kekekalan energi. Jurnal Pendidikan Fisika, 9(2), 433–444.',
+    url: 'https://doi.org/10.37478/optika.v9i2.7062',
+    linkLabel: 'doi.org/10.37478/optika.v9i2.7062',
+  },
+  {
+    text: 'Prameswari, D., & Yohanes. (2019). Analisa sistem pengereman pada mobil multiguna pedesaan. Jurnal Teknik ITS, 8(1), 67–73.',
+    url: 'https://doi.org/10.12962/j23373539.v8i1.42494',
+    linkLabel: 'doi.org/10.12962/j23373539.v8i1.42494',
+  },
+  {
+    text: 'Pratama, Y. H., & Firmansyah. (2023). Sistem Pakar Diagnosa dan Troubleshooting Kerusakan Website Menggunakan Metode Dempster-Shafer. Jurnal Bumigora Information Technology, 5(1), 31–42.',
+    url: 'https://doi.org/10.30812/bite/v5i1.2933',
+    linkLabel: 'doi.org/10.30812/bite/v5i1.2933',
+  },
+  {
+    text: 'Saputra, A. (2024). Metode AHP dan TOPSIS Diagnosa Kerusakan Sistem Pengereman Mobil Toyota Cempaka Padang Berbasis WEB. JSIT, 3(1), 16–19.',
+    url: 'https://doi.org/10.62357/jsit.v3i1.222',
+    linkLabel: 'doi.org/10.62357/jsit.v3i1.222',
+  },
+  {
+    text: 'Wibowo, E. A., Widyastuti, Hidayah, M. N. W., & Betanursanti, I. (2023). Desain dan analisa perhitungan rem cakram pada mobil SUV. Journal of Mechanical Engineering and Science, 4(1), 20–23.',
+    url: 'https://doi.org/10.35970/accurate.v4i1.2018',
+    linkLabel: 'doi.org/10.35970/accurate.v4i1.2018',
+  },
 ];
 

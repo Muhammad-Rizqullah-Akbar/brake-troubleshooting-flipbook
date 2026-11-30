@@ -21,7 +21,9 @@ import {
   DrumAnatomyRightPage,
   DrumConceptRightPage,
   DrumRigLeftPage,
+  ForewordLeftPage,
   GeneralRigLeftPage,
+  GuideVarkRightPage,
   HydraulicFlowRightPage,
   MasterCylinderRightPage,
   ProfileVarkPage,
@@ -42,38 +44,38 @@ import {
 } from './pages/MobileUnifiedPages';
 
 const MOBILE_STEPS = [
-  0, 1, 2, 3, 4, 5, 6, 7, 8,
-  9,
-  11, 12,
-  13,
+  0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
+  11,
+  13, 14,
   15,
-  17, 18,
-  19,
+  17,
+  19, 20,
   21,
   23,
-  25, 26, 27,
+  25,
+  27, 28, 29,
 ] as const;
 
 const MERGED_PAIR_RIGHT_TO_LEFT: Record<number, number> = {
-  10: 9,
-  14: 13,
+  12: 11,
   16: 15,
-  20: 19,
+  18: 17,
   22: 21,
   24: 23,
+  26: 25,
 };
 
 const MERGED_FOLIO_LABELS: Record<number, string> = {
-  9: 'HAL. 09–10',
-  13: 'HAL. 13–14',
+  11: 'HAL. 11–12',
   15: 'HAL. 15–16',
-  19: 'HAL. 19–20',
+  17: 'HAL. 17–18',
   21: 'HAL. 21–22',
   23: 'HAL. 23–24',
+  25: 'HAL. 25–26',
 };
 
 function normalizeMobilePage(idx: number): number {
-  const clamped = Math.max(0, Math.min(27, idx));
+  const clamped = Math.max(0, Math.min(29, idx));
   return MERGED_PAIR_RIGHT_TO_LEFT[clamped] ?? clamped;
 }
 
@@ -89,9 +91,6 @@ const CASE_CONTENT: Record<'drag' | 'fade' | 'hydraulic', CaseContentData> = {
   drag: {
     caseBadge: 'KASUS 01 · REM SERET',
     title: 'Rem Seret (Brake Drag)',
-    audioTitle: 'Audio Kasus 1: Analisis Rem Seret (Brake Drag)',
-    audioScript:
-      'Brake drag terjadi ketika kampas rem tetap menempel cakram setelah pedal dilepas akibat piston kaliper gagal retract, seal mengeras, atau guide pin kering.',
     symptoms: [
       'Roda terasa berat ketika diputar',
       'Kendaraan terasa tertahan saat berjalan',
@@ -125,9 +124,6 @@ const CASE_CONTENT: Record<'drag' | 'fade' | 'hydraulic', CaseContentData> = {
   fade: {
     caseBadge: 'KASUS 02 · BRAKE FADE',
     title: 'Penurunan Daya Rem (Brake Fade)',
-    audioTitle: 'Audio Kasus 2: Analisis Brake Fade & Suhu Rem',
-    audioScript:
-      'Brake fade terjadi akibat pengereman berulang hingga suhu cakram melonjak ekstrem. Koefisien gesek kampas turun sementara dan pulih kembali setelah rem mendingin.',
     symptoms: [
       'Daya pengereman menurun setelah rem berulang',
       'Pedal diinjak penuh tanpa perlambatan optimal',
@@ -161,9 +157,6 @@ const CASE_CONTENT: Record<'drag' | 'fade' | 'hydraulic', CaseContentData> = {
   hydraulic: {
     caseBadge: 'KASUS 03 · GANGGUAN HIDRAULIK',
     title: 'Gangguan Hidraulik / Rem Kurang Pakem',
-    audioTitle: 'Audio Kasus 3: Gangguan Hidraulik & Prosedur Bleeding',
-    audioScript:
-      'Pedal rem terasa lunak atau terlalu dalam menandakan adanya udara di saluran hidraulik atau kebocoran minyak rem. Lakukan perbaikan titik bocor, ganti kampas aus, lalu bleeding hingga pedal kembali kokoh.',
     symptoms: [
       'Jarak pengereman lebih panjang dari normal',
       'Pedal terasa lunak (spongy) atau terlalu dalam',
@@ -199,11 +192,13 @@ const CASE_CONTENT: Record<'drag' | 'fade' | 'hydraulic', CaseContentData> = {
 function TocDrawerModal({
   open,
   currentPage,
+  isMobileReader,
   onClose,
   onJump,
 }: {
   open: boolean;
   currentPage: number;
+  isMobileReader: boolean;
   onClose: () => void;
   onJump: (pageIndex: number) => void;
 }) {
@@ -252,7 +247,12 @@ function TocDrawerModal({
         <div className="p-3 overflow-y-auto custom-scroll space-y-1.5">
           {TOC_ITEMS.map((item) => {
             const active =
-              currentPage === item.page || (item.page > 0 && item.page < 27 && currentPage === item.page + 1);
+              currentPage === item.page ||
+              (!isMobileReader &&
+                item.page > 0 &&
+                item.page < 29 &&
+                ((item.page % 2 === 1 && currentPage === item.page + 1) ||
+                  (item.page % 2 === 0 && item.page <= 4 && currentPage === item.page - 1)));
             return (
               <button
                 key={item.bab}
@@ -325,7 +325,7 @@ export function App() {
   const [hydVariant, setHydVariant] = React.useState<HydraulicFaultVariant>('air');
   const [airBubbles, setAirBubbles] = React.useState(3);
 
-  const clampPage = (idx: number) => Math.max(0, Math.min(27, idx));
+  const clampPage = (idx: number) => Math.max(0, Math.min(29, idx));
 
   const activeMobPage = vp.isMobileReader ? normalizeMobilePage(currentPage) : currentPage;
   const mobStepIndex = Math.max(
@@ -444,7 +444,7 @@ export function App() {
 
   const genStageProps = {
     kind: 'general' as const,
-    isActivePage: isSpreadVisible(9, 10),
+    isActivePage: isSpreadVisible(11, 12),
     selectedPart: genPart,
     onSelectPart: setGenPart,
     pedalPercent: genPedal,
@@ -453,7 +453,7 @@ export function App() {
 
   const discStageProps = {
     kind: 'disc' as const,
-    isActivePage: isSpreadVisible(13, 14),
+    isActivePage: isSpreadVisible(15, 16),
     selectedPart: discPart,
     onSelectPart: setDiscPart,
     pedalPercent: discPedal,
@@ -466,7 +466,7 @@ export function App() {
 
   const drumStageProps = {
     kind: 'drum' as const,
-    isActivePage: isSpreadVisible(15, 16),
+    isActivePage: isSpreadVisible(17, 18),
     selectedPart: drumPart,
     onSelectPart: setDrumPart,
     pedalPercent: drumPedal,
@@ -477,7 +477,7 @@ export function App() {
 
   const dragStageProps = {
     kind: 'drag' as const,
-    isActivePage: isSpreadVisible(19, 20),
+    isActivePage: isSpreadVisible(21, 22),
     selectedPart: dragPart,
     onSelectPart: setDragPart,
     pedalPercent: dragPedal,
@@ -488,7 +488,7 @@ export function App() {
 
   const fadeStageProps = {
     kind: 'fade' as const,
-    isActivePage: isSpreadVisible(21, 22),
+    isActivePage: isSpreadVisible(23, 24),
     selectedPart: fadePart,
     onSelectPart: setFadePart,
     pedalPercent: fadePedal,
@@ -500,7 +500,7 @@ export function App() {
 
   const hydStageProps = {
     kind: 'hydraulic' as const,
-    isActivePage: isSpreadVisible(23, 24),
+    isActivePage: isSpreadVisible(25, 26),
     selectedPart: hydPart,
     onSelectPart: setHydPart,
     pedalPercent: hydPedal,
@@ -517,34 +517,37 @@ export function App() {
   const pages: React.ReactNode[] = [
     /* 00: Sampul Depan */
     <CoverFrontPage key="p00" onOpenBook={openBook} />,
-    /* 01-02: Profil & VARK | Kata Pengantar & Daftar Isi */
+    /* 01-02: Profil Penulis & Pembimbing | Petunjuk Penggunaan & Pendekatan VARK */
     <ProfileVarkPage key="p01" />,
-    <TocRightPage key="p02" onJump={jumpTo} />,
-    /* 03-04: Konsep Dasar (1.1-1.2) | Alur Sistem Hidraulik (1.3) */
-    <TheoryConceptsLeftPage key="p03" />,
-    <HydraulicFlowRightPage key="p04" />,
-    /* 05-06: Macam Sistem (1.4) — Rem Cakram & Rem Tromol */
-    <DiscConceptLeftPage key="p05" />,
-    <DrumConceptRightPage key="p06" />,
-    /* 07-08: Komponen Penggerak (1.5A-B) — Brake Booster & Master Cylinder */
-    <BoosterDetailLeftPage key="p07" />,
-    <MasterCylinderRightPage key="p08" />,
-    /* 09-10: Komponen Umum & Anatomi 3D Sistem Hidraulik */
-    <GeneralRigLeftPage key="p09" selectedPart={genPart} />,
+    <GuideVarkRightPage key="p02" />,
+    /* 03-04: Kata Pengantar Real | Daftar Isi Terpisah */
+    <ForewordLeftPage key="p03" />,
+    <TocRightPage key="p04" onJump={jumpTo} />,
+    /* 05-06: Konsep Dasar (1.1-1.2) | Alur Sistem Hidraulik (1.3) */
+    <TheoryConceptsLeftPage key="p05" />,
+    <HydraulicFlowRightPage key="p06" />,
+    /* 07-08: Macam Sistem (1.4) — Rem Cakram & Rem Tromol */
+    <DiscConceptLeftPage key="p07" />,
+    <DrumConceptRightPage key="p08" />,
+    /* 09-10: Komponen Penggerak (1.5A-B) — Brake Booster & Master Cylinder */
+    <BoosterDetailLeftPage key="p09" />,
+    <MasterCylinderRightPage key="p10" />,
+    /* 11-12: Komponen Umum & Anatomi 3D Sistem Hidraulik */
+    <GeneralRigLeftPage key="p11" selectedPart={genPart} />,
     <RigShowcaseRightPage
-      key="p10"
-      folio="HAL. 10"
+      key="p12"
+      folio="HAL. 12"
       chapter="BAB I · SISTEM UMUM PENGEREMAN"
       title="Pedal, Brake Booster & Master Cylinder"
       footerLeft="HUKUM PASCAL & PENGUATAN GAYA"
       stageProps={genStageProps}
     />,
-    /* 11-12: Anatomi Lengkap Berlabel Rem Cakram & Rem Tromol */
-    <DiscAnatomyLeftPage key="p11" />,
-    <DrumAnatomyRightPage key="p12" />,
-    /* 13-14: Simulasi Konstruksi Rem Cakram */
+    /* 13-14: Anatomi Lengkap Berlabel Rem Cakram & Rem Tromol */
+    <DiscAnatomyLeftPage key="p13" />,
+    <DrumAnatomyRightPage key="p14" />,
+    /* 15-16: Simulasi Konstruksi Rem Cakram */
     <DiscRigLeftPage
-      key="p13"
+      key="p15"
       selectedPart={discPart}
       discVariant={discVariant}
       setDiscVariant={setDiscVariant}
@@ -552,36 +555,36 @@ export function App() {
       setCaliperVariant={setCaliperVariant}
     />,
     <RigShowcaseRightPage
-      key="p14"
-      folio="HAL. 14"
+      key="p16"
+      folio="HAL. 16"
       chapter="BAB I · KONSTRUKSI REM CAKRAM"
       title="Mekanisme Kaliper & 4 Varian Piringan"
       footerLeft="GESEKAN AKSI JEPIT KAMPAS & ROTOR"
       stageProps={discStageProps}
     />,
-    /* 15-16: Simulasi Konstruksi Rem Tromol */
+    /* 17-18: Simulasi Konstruksi Rem Tromol */
     <DrumRigLeftPage
-      key="p15"
+      key="p17"
       selectedPart={drumPart}
       drumVariant={drumVariant}
       setDrumVariant={setDrumVariant}
     />,
     <RigShowcaseRightPage
-      key="p16"
-      folio="HAL. 16"
+      key="p18"
+      folio="HAL. 18"
       chapter="BAB I · KONSTRUKSI REM TROMOL"
       title="Cutaway Tromol & Wheel Cylinder"
       footerLeft="GAYA PENGEMBANG SEPATU & PEGAS BALIK"
       stageProps={drumStageProps}
     />,
-    /* 17-18: Pengantar BAB II Troubleshooting (2.1-2.2 & Peta 3 Kasus) */
-    <TroubleshootingIntroLeftPage key="p17" />,
-    <TroubleshootingMapRightPage key="p18" onJump={jumpTo} />,
-    /* 19-20: Kasus 1 — Brake Drag */
-    <CaseLeftPage key="p19" folio="HAL. 19" {...CASE_CONTENT.drag} />,
+    /* 19-20: Pengantar BAB II Troubleshooting (2.1-2.2 & Peta 3 Kasus) */
+    <TroubleshootingIntroLeftPage key="p19" />,
+    <TroubleshootingMapRightPage key="p20" onJump={jumpTo} />,
+    /* 21-22: Kasus 1 — Brake Drag */
+    <CaseLeftPage key="p21" folio="HAL. 21" {...CASE_CONTENT.drag} />,
     <CaseRightPage
-      key="p20"
-      folio="HAL. 20"
+      key="p22"
+      folio="HAL. 22"
       caseKind="drag"
       videoCode={CASE_CONTENT.drag.videoCode}
       videoTitle={CASE_CONTENT.drag.videoTitle}
@@ -589,11 +592,11 @@ export function App() {
       videoCheckpoints={CASE_CONTENT.drag.videoCheckpoints}
       stageProps={dragStageProps}
     />,
-    /* 21-22: Kasus 2 — Brake Fade */
-    <CaseLeftPage key="p21" folio="HAL. 21" {...CASE_CONTENT.fade} />,
+    /* 23-24: Kasus 2 — Brake Fade */
+    <CaseLeftPage key="p23" folio="HAL. 23" {...CASE_CONTENT.fade} />,
     <CaseRightPage
-      key="p22"
-      folio="HAL. 22"
+      key="p24"
+      folio="HAL. 24"
       caseKind="fade"
       videoCode={CASE_CONTENT.fade.videoCode}
       videoTitle={CASE_CONTENT.fade.videoTitle}
@@ -601,11 +604,11 @@ export function App() {
       videoCheckpoints={CASE_CONTENT.fade.videoCheckpoints}
       stageProps={fadeStageProps}
     />,
-    /* 23-24: Kasus 3 — Gangguan Hidraulik */
-    <CaseLeftPage key="p23" folio="HAL. 23" {...CASE_CONTENT.hydraulic} />,
+    /* 25-26: Kasus 3 — Gangguan Hidraulik */
+    <CaseLeftPage key="p25" folio="HAL. 25" {...CASE_CONTENT.hydraulic} />,
     <CaseRightPage
-      key="p24"
-      folio="HAL. 24"
+      key="p26"
+      folio="HAL. 26"
       caseKind="hydraulic"
       videoCode={CASE_CONTENT.hydraulic.videoCode}
       videoTitle={CASE_CONTENT.hydraulic.videoTitle}
@@ -613,43 +616,43 @@ export function App() {
       videoCheckpoints={CASE_CONTENT.hydraulic.videoCheckpoints}
       stageProps={hydStageProps}
     />,
-    /* 25-26: Rangkuman & Slot Game | Daftar Pustaka */
-    <SummaryGameLeftPage key="p25" />,
-    <BibliographyRightPage key="p26" />,
-    /* 27: Sampul Belakang */
-    <BackCoverPage key="p27" onJump={jumpTo} />,
+    /* 27-28: Rangkuman Penutup | Daftar Pustaka (DOI Aktif) */
+    <SummaryGameLeftPage key="p27" />,
+    <BibliographyRightPage key="p28" />,
+    /* 29: Sampul Belakang Kosong */
+    <BackCoverPage key="p29" />,
   ];
 
   const renderMobilePage = (pageIdx: number): React.ReactNode => {
     switch (pageIdx) {
-      case 9:
+      case 11:
         return <MobileUnifiedGeneralPage stageProps={genStageProps} />;
-      case 13:
-        return <MobileUnifiedDiscPage stageProps={discStageProps} />;
       case 15:
+        return <MobileUnifiedDiscPage stageProps={discStageProps} />;
+      case 17:
         return <MobileUnifiedDrumPage stageProps={drumStageProps} />;
-      case 19:
-        return (
-          <MobileUnifiedCasePage
-            folio="HAL. 19–20"
-            caseKind="drag"
-            data={CASE_CONTENT.drag}
-            stageProps={dragStageProps}
-          />
-        );
       case 21:
         return (
           <MobileUnifiedCasePage
             folio="HAL. 21–22"
-            caseKind="fade"
-            data={CASE_CONTENT.fade}
-            stageProps={fadeStageProps}
+            caseKind="drag"
+            data={CASE_CONTENT.drag}
+            stageProps={dragStageProps}
           />
         );
       case 23:
         return (
           <MobileUnifiedCasePage
             folio="HAL. 23–24"
+            caseKind="fade"
+            data={CASE_CONTENT.fade}
+            stageProps={fadeStageProps}
+          />
+        );
+      case 25:
+        return (
+          <MobileUnifiedCasePage
+            folio="HAL. 25–26"
             caseKind="hydraulic"
             data={CASE_CONTENT.hydraulic}
             stageProps={hydStageProps}
@@ -669,7 +672,7 @@ export function App() {
   const currentFolioLabel =
     activeMobPage === 0
       ? 'SAMPUL'
-      : activeMobPage === 27
+      : activeMobPage === 29
         ? 'PENUTUP'
         : vp.isMobileReader && MERGED_FOLIO_LABELS[activeMobPage]
           ? MERGED_FOLIO_LABELS[activeMobPage]
@@ -753,7 +756,7 @@ export function App() {
                 <button
                   type="button"
                   onClick={goNext}
-                  disabled={activeMobPage >= 27}
+                  disabled={activeMobPage >= 29}
                   aria-label="Halaman berikutnya"
                   className="font-heading flex-1 py-2 rounded-xl text-xs font-bold text-white disabled:opacity-40 cursor-pointer"
                   style={{ background: 'linear-gradient(135deg, #0d9488 0%, #10b981 55%, #84cc16 100%)' }}
@@ -796,7 +799,7 @@ export function App() {
               <button
                 type="button"
                 onClick={goNext}
-                disabled={currentPage >= 27}
+                disabled={currentPage >= 29}
                 aria-label="Halaman berikutnya"
                 className="fixed right-1.5 sm:right-3 top-1/2 -translate-y-1/2 z-40 w-10 h-10 sm:w-11 sm:h-11 rounded-full flex items-center justify-center text-white shadow-md hover:scale-105 transition-all cursor-pointer disabled:opacity-0 disabled:pointer-events-none"
                 style={{ background: 'linear-gradient(135deg, #0d9488 0%, #10b981 55%, #84cc16 100%)' }}
@@ -824,12 +827,12 @@ export function App() {
                     onClick={() => setTocOpen(true)}
                     className="font-mono-tech px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200 hover:border-emerald-400 cursor-pointer"
                   >
-                    ☰ {currentFolioLabel} / 27
+                    ☰ {currentFolioLabel} / 29
                   </button>
                   <button
                     type="button"
                     onClick={goNext}
-                    disabled={currentPage >= 27}
+                    disabled={currentPage >= 29}
                     aria-label="Halaman berikutnya"
                     className="font-heading px-2.5 py-1 rounded-full text-[11px] font-bold text-white disabled:opacity-35 cursor-pointer"
                     style={{ background: 'linear-gradient(135deg, #0d9488 0%, #10b981 55%, #84cc16 100%)' }}
@@ -845,6 +848,7 @@ export function App() {
         <TocDrawerModal
           open={tocOpen}
           currentPage={activeMobPage}
+          isMobileReader={vp.isMobileReader}
           onClose={() => setTocOpen(false)}
           onJump={jumpTo}
         />

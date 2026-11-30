@@ -8,8 +8,6 @@ import { PageShell, noFlip } from './BookPages';
 export interface CaseContentData {
   caseBadge: string;
   title: string;
-  audioTitle: string;
-  audioScript: string;
   symptoms: string[];
   causes: string[];
   checks: string[];
@@ -32,7 +30,7 @@ export function MobileUnifiedGeneralPage({
       side="right"
       backdrop="rig-right"
       chapter="BAB I · SISTEM UMUM PENGEREMAN"
-      folio="HAL. 09–10"
+      folio="HAL. 11–12"
       footerLeft="6 KOMPONEN UTAMA HIDRAULIK"
     >
       <div className="space-y-3">
@@ -76,7 +74,7 @@ export function MobileUnifiedDiscPage({
       side="right"
       backdrop="rig-right"
       chapter="BAB I · SIMULASI REM CAKRAM"
-      folio="HAL. 13–14"
+      folio="HAL. 15–16"
       footerLeft="DISC BRAKE & 4 JENIS PIRINGAN"
     >
       <div className="space-y-3">
@@ -113,7 +111,7 @@ export function MobileUnifiedDrumPage({
       side="right"
       backdrop="rig-right"
       chapter="BAB I · SIMULASI REM TROMOL"
-      folio="HAL. 15–16"
+      folio="HAL. 17–18"
       footerLeft="DRUM BRAKE & 5 KONSTRUKSI"
     >
       <div className="space-y-3">
@@ -180,8 +178,6 @@ export function MobileUnifiedCasePage({
           </span>
           <h2 className="mt-1 text-[20px] font-extrabold text-emerald-950 leading-tight">{data.title}</h2>
         </div>
-
-        <AudioPill title={data.audioTitle} script={data.audioScript} />
 
         <div className="grid grid-cols-1 gap-2 text-[12px] leading-snug">
           <div className="rounded-xl p-2.5 bg-white border border-emerald-200">
