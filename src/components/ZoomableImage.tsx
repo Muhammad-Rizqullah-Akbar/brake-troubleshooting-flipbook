@@ -1,5 +1,6 @@
 import * as React from 'react';
 import { createPortal } from 'react-dom';
+import { getImageSource } from '../data/imageSources';
 
 interface ImageZoomModalProps {
   open: boolean;
@@ -8,9 +9,11 @@ interface ImageZoomModalProps {
   alt: string;
   title?: string;
   caption?: string;
+  source?: string;
 }
 
-export function ImageZoomModal({ open, onClose, src, alt, title, caption }: ImageZoomModalProps) {
+export function ImageZoomModal({ open, onClose, src, alt, title, caption, source }: ImageZoomModalProps) {
+  const resolvedSource = source ?? getImageSource(src);
   const [zoom, setZoom] = React.useState(1);
   const [pan, setPan] = React.useState({ x: 0, y: 0 });
   const [dragging, setDragging] = React.useState(false);
@@ -117,6 +120,9 @@ export function ImageZoomModal({ open, onClose, src, alt, title, caption }: Imag
           <div className="min-w-0">
             <div className="font-heading text-[15.5px] sm:text-[17.5px] font-extrabold text-emerald-950 truncate">{title || alt}</div>
             {caption && <div className="text-[13px] text-emerald-800/80 truncate">{caption}</div>}
+            {resolvedSource && (
+              <div className="text-[11.5px] italic font-medium text-emerald-700 truncate mt-0.5">{resolvedSource}</div>
+            )}
           </div>
 
           <div className="flex items-center gap-1.5 font-mono-tech text-xs shrink-0">
@@ -216,6 +222,7 @@ interface ZoomableImageProps {
   alt: string;
   title?: string;
   caption?: string;
+  source?: string;
   className?: string;
   wrapperClassName?: string;
 }
@@ -225,10 +232,12 @@ export function ZoomableImage({
   alt,
   title,
   caption,
+  source,
   className = '',
   wrapperClassName = '',
 }: ZoomableImageProps) {
   const [open, setOpen] = React.useState(false);
+  const resolvedSource = source ?? getImageSource(src);
 
   return (
     <>
@@ -263,6 +272,11 @@ export function ZoomableImage({
           Perbesar
         </span>
       </div>
+      {resolvedSource && (
+        <p className="mt-1 text-[10.5px] leading-snug text-emerald-900/75 italic text-center font-medium select-text">
+          {resolvedSource}
+        </p>
+      )}
 
       <ImageZoomModal
         open={open}
@@ -271,6 +285,7 @@ export function ZoomableImage({
         alt={alt}
         title={title || alt}
         caption={caption}
+        source={resolvedSource}
       />
     </>
   );
